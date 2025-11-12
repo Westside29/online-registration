@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Exams - Online Examination System</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-graduation-cap"></i> Exam System</h2>
+                <div class="user-info">
+                    <div class="user-avatar">AS</div>
+                    <div>
+                        <div class="user-name">Thapelo Student</div>
+                        <div class="user-role">Student</div>
+                    </div>
+                </div>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="menu-item">
+                    <a href="student-dashboard.html">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="available-exams.html" class="active">
+                        <i class="fas fa-list-alt"></i>
+                        <span>Available Exams</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="exam-results.html">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Exam Results</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="profile.html">
+                        <i class="fas fa-user"></i>
+                        <span>Profile</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-header">
+                <h1>Available Exams</h1>
+                <div class="user-actions">
+                    <div class="notification-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <button class="btn-secondary" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- Exam Filters -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3>Find Exams</h3>
+                </div>
+                <div class="card-body">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="subjectFilter">Subject</label>
+                            <select id="subjectFilter" onchange="filterExams()">
+                                <option value="">All Subjects</option>
+                               <option value="Software Engineering">Software Engineering</option>
+<option value="Data Science">Data Science</option>
+<option value="Cybersecurity">Cybersecurity</option>
+<option value="Artificial Intelligence">Artificial Intelligence</option>
+<option value="Information Systems">Information Systems</option>
+<option value="Computer Science">Computer Science</option>
+<option value="Engineering Physics">Engineering Physics</option>
+<option value="Biotechnology">Biotechnology</option>
+<option value="Business Administration">Business Administration</option>
+<option value="Architecture">Architecture</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="difficultyFilter">Difficulty</label>
+                            <select id="difficultyFilter" onchange="filterExams()">
+                                <option value="">All Levels</option>
+                                <option value="easy">Easy</option>
+                                <option value="medium">Medium</option>
+                                <option value="hard">Hard</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="durationFilter">Duration</label>
+                            <select id="durationFilter" onchange="filterExams()">
+                                <option value="">Any Duration</option>
+                                <option value="30">Up to 30 mins</option>
+                                <option value="60">Up to 60 mins</option>
+                                <option value="90">Up to 90 mins</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="searchExam">Search</label>
+                            <input type="text" id="searchExam" placeholder="Search exams..." onkeyup="filterExams()">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Available Exams Grid -->
+            <div class="exams-grid" id="examsGrid">
+                <!-- Exams will be populated by JavaScript -->
+            </div>
+
+            <!-- No Exams Message -->
+            <div id="noExamsMessage" class="no-data-message" style="display: none;">
+                <div class="no-data-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <h3>No Exams Available</h3>
+                <p>There are currently no exams available for you to take.</p>
+                <p>Please check back later or contact your examiner.</p>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is logged in
+            const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+            
+            if (!currentUser || currentUser.type !== 'student') {
+                window.location.href = '../index.html';
+                return;
+            }
+            
+            // Update user info in sidebar
+            updateUserInfo(currentUser);
+            
+            // Load available exams
+            loadAvailableExams();
+        });
+
+        function updateUserInfo(user) {
+            const userNameElement = document.querySelector('.user-name');
+            const userAvatarElement = document.querySelector('.user-avatar');
+            
+            if (userNameElement) {
+                userNameElement.textContent = user.name;
+            }
+            
+            if (userAvatarElement) {
+                // Create initials from name
+                const initials = user.name.split(' ').map(n => n[0]).join('').toUpperCase();
+                userAvatarElement.textContent = initials;
+            }
+        }
+
+        function loadAvailableExams() {
+            const exams = JSON.parse(localStorage.getItem('exams')) || [];
+            const results = JSON.parse(localStorage.getItem('results')) || [];
+            const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+            
+            const examsGrid = document.getElementById('examsGrid');
+            const noExamsMessage = document.getElementById('noExamsMessage');
+            
+            // Filter active exams that the student hasn't completed
+            const availableExams = exams.filter(exam => {
+                if (exam.status !== 'active') return false;
+                
+                // Check if student has already taken this exam
+                const hasTaken = results.some(result => 
+                    result.studentId === currentUser.id && result.examId === exam.id
+                );
+                
+                return !hasTaken;
+            });
+
+            if (availableExams.length === 0) {
+                examsGrid.style.display = 'none';
+                noExamsMessage.style.display = 'block';
+                return;
+            }
+
+            examsGrid.style.display = 'grid';
+            noExamsMessage.style.display = 'none';
+            examsGrid.innerHTML = '';
+
+            availableExams.forEach(exam => {
+                const examCard = document.createElement('div');
+                examCard.className = 'exam-card';
+                
+                // Calculate total marks if not provided
+                const totalMarks = exam.totalMarks || (exam.questions ? 
+                    exam.questions.reduce((sum, q) => sum + (q.marks || 1), 0) : 0);
+                
+                // Calculate question count
+                const questionCount = exam.questions ? exam.questions.length : 0;
+                
+                examCard.innerHTML = `
+                    <div class="exam-card-header">
+                        <div class="exam-card-title">
+                            ${exam.title}
+                        </div>
+                        <div class="exam-card-subject">${exam.subjectName || exam.subject || 'General'}</div>
+                    </div>
+                    <div class="exam-card-body">
+                        <div class="exam-info">
+                            <div class="exam-info-item">
+                                <span class="exam-info-label">Examiner</span>
+                                <span class="exam-info-value">${exam.examinerName || 'Unknown Examiner'}</span>
+                            </div>
+                            <div class="exam-info-item">
+                                <span class="exam-info-label">Duration</span>
+                                <span class="exam-info-value">${exam.duration} minutes</span>
+                            </div>
+                            <div class="exam-info-item">
+                                <span class="exam-info-label">Questions</span>
+                                <span class="exam-info-value">${questionCount}</span>
+                            </div>
+                            <div class="exam-info-item">
+                                <span class="exam-info-label">Total Marks</span>
+                                <span class="exam-info-value">${totalMarks}</span>
+                            </div>
+                            <div class="exam-info-item">
+                                <span class="exam-info-label">Passing Marks</span>
+                                <span class="exam-info-value">${exam.passingMarks || 50}%</span>
+                            </div>
+                        </div>
+                        ${exam.description ? `
+                            <div class="exam-description">
+                                <p>${exam.description}</p>
+                            </div>
+                        ` : ''}
+                    </div>
+                    <div class="exam-card-footer">
+                        <div class="exam-actions">
+                            <a href="take-exam.html?id=${exam.id}" class="btn-exam btn-start-exam">
+                                <i class="fas fa-play"></i> Start Exam
+                            </a>
+                            <button class="btn-exam btn-view-details" onclick="viewExamDetails(${exam.id})">
+                                <i class="fas fa-info-circle"></i> Details
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                examsGrid.appendChild(examCard);
+            });
+        }
+
+        function filterExams() {
+            const subjectFilter = document.getElementById('subjectFilter').value;
+            const difficultyFilter = document.getElementById('difficultyFilter').value;
+            const durationFilter = document.getElementById('durationFilter').value;
+            const searchTerm = document.getElementById('searchExam').value.toLowerCase();
+
+            const examCards = document.querySelectorAll('.exam-card');
+            let visibleCount = 0;
+
+            examCards.forEach(card => {
+                const title = card.querySelector('.exam-card-title').textContent.toLowerCase();
+                const subject = card.querySelector('.exam-card-subject').textContent;
+                const durationText = card.querySelector('.exam-info-item:nth-child(2) .exam-info-value').textContent;
+                const duration = parseInt(durationText);
+
+                const matchesSubject = !subjectFilter || subject === subjectFilter;
+                const matchesDuration = !durationFilter || duration <= parseInt(durationFilter);
+                const matchesSearch = !searchTerm || title.includes(searchTerm);
+
+                if (matchesSubject && matchesDuration && matchesSearch) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            const noExamsMessage = document.getElementById('noExamsMessage');
+            if (visibleCount === 0) {
+                noExamsMessage.style.display = 'block';
+            } else {
+                noExamsMessage.style.display = 'none';
+            }
+        }
+
+        function viewExamDetails(examId) {
+            const exams = JSON.parse(localStorage.getItem('exams')) || [];
+            const exam = exams.find(e => e.id === examId);
+            
+            if (exam) {
+                // Calculate values if not provided
+                const totalMarks = exam.totalMarks || (exam.questions ? 
+                    exam.questions.reduce((sum, q) => sum + (q.marks || 1), 0) : 0);
+                const questionCount = exam.questions ? exam.questions.length : 0;
+                
+                // Create a detailed modal view
+                const modal = document.createElement('div');
+                modal.className = 'modal';
+                modal.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background-color: rgba(0,0,0,0.5);
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    z-index: 1000;
+                `;
+                
+                modal.innerHTML = `
+                    <div class="modal-content" style="background: white; padding: 2rem; border-radius: 10px; max-width: 600px; width: 90%; max-height: 80vh; overflow-y: auto;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                            <h2 style="margin: 0; color: var(--primary-color);">${exam.title}</h2>
+                            <span class="close" onclick="this.parentElement.parentElement.remove()" style="font-size: 1.5rem; cursor: pointer; color: #aaa;">&times;</span>
+                        </div>
+                        <div class="exam-details">
+                            <div class="detail-section" style="margin-bottom: 2rem;">
+                                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Exam Information</h3>
+                                <div class="detail-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                    <div class="detail-item">
+                                        <strong>Subject:</strong> ${exam.subjectName || exam.subject || 'General'}
+                                    </div>
+                                    <div class="detail-item">
+                                        <strong>Examiner:</strong> ${exam.examinerName || 'Unknown Examiner'}
+                                    </div>
+                                    <div class="detail-item">
+                                        <strong>Duration:</strong> ${exam.duration} minutes
+                                    </div>
+                                    <div class="detail-item">
+                                        <strong>Questions:</strong> ${questionCount}
+                                    </div>
+                                    <div class="detail-item">
+                                        <strong>Total Marks:</strong> ${totalMarks}
+                                    </div>
+                                    <div class="detail-item">
+                                        <strong>Passing Marks:</strong> ${exam.passingMarks || 50}%
+                                    </div>
+                                </div>
+                            </div>
+                            ${exam.description ? `
+                                <div class="detail-section" style="margin-bottom: 2rem;">
+                                    <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Description</h3>
+                                    <p>${exam.description}</p>
+                                </div>
+                            ` : ''}
+                            <div class="detail-section" style="margin-bottom: 2rem;">
+                                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Instructions</h3>
+                                <ul style="padding-left: 1.5rem;">
+                                    <li style="margin-bottom: 0.5rem;">Make sure you have a stable internet connection</li>
+                                    <li style="margin-bottom: 0.5rem;">You cannot pause the exam once started</li>
+                                    <li style="margin-bottom: 0.5rem;">Use the navigation buttons to move between questions</li>
+                                    <li style="margin-bottom: 0.5rem;">Submit your exam before the timer runs out</li>
+                                    <li style="margin-bottom: 0.5rem;">Results will be available immediately after submission</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="modal-actions" style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 2rem;">
+                            <button class="btn-secondary" onclick="this.parentElement.parentElement.remove()">
+                                Close
+                            </button>
+                            <a href="take-exam.html?id=${exam.id}" class="btn-primary">
+                                Start Exam
+                            </a>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+            }
+        }
+
+        function logout() {
+            sessionStorage.removeItem('currentUser');
+            window.location.href = '../index.html';
+        }
+    </script>
+</body>
+</html>

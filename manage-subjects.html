@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Subjects - Online Examination System</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-graduation-cap"></i> Exam System</h2>
+                <div class="user-info">
+                    <div class="user-avatar">SA</div>
+                    <div>
+                        <div class="user-name">System Administrator</div>
+                        <div class="user-role">Administrator</div>
+                    </div>
+                </div>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="menu-item">
+                    <a href="admin-dashboard.html">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="manage-users.html">
+                        <i class="fas fa-users"></i>
+                        <span>Manage Users</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="manage-subjects.html" class="active">
+                        <i class="fas fa-book"></i>
+                        <span>Manage Subjects</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="manage-exams.html">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Manage Exams</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="reports.html">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Reports</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-header">
+                <h1>Manage Subjects</h1>
+                <div class="user-actions">
+                    <div class="notification-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">2</span>
+                    </div>
+                    <button class="btn-secondary" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- Subject Statistics -->
+            <div class="dashboard-cards">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Total Subjects</div>
+                        <div class="card-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="totalSubjectsCount">0</div>
+                    <div class="card-description">All subjects</div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Active Subjects</div>
+                        <div class="card-icon">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="activeSubjectsCount">0</div>
+                    <div class="card-description">Available for exams</div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Exams per Subject</div>
+                        <div class="card-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="examsPerSubject">0</div>
+                    <div class="card-description">Average exams</div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Popular Subject</div>
+                        <div class="card-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="popularSubject">-</div>
+                    <div class="card-description">Most exams</div>
+                </div>
+            </div>
+
+            <!-- Subjects Table -->
+            <div class="table-container">
+                <div class="table-header">
+                    <h2>All Subjects</h2>
+                    <div class="table-actions">
+                        <button class="btn-success" onclick="showAddSubjectModal()">
+                            <i class="fas fa-plus"></i> Add Subject
+                        </button>
+                        <button class="btn-secondary" onclick="refreshSubjects()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+                <div class="table-filters">
+                    <div class="filter-group">
+                        <label for="statusFilter">Filter by Status:</label>
+                        <select id="statusFilter" onchange="filterSubjects()">
+                            <option value="">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="searchSubject">Search:</label>
+                        <input type="text" id="searchSubject" placeholder="Search subjects..." onkeyup="searchSubjects()">
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Subject Name</th>
+                            <th>Code</th>
+                            <th>Description</th>
+                            <th>Exams</th>
+                            <th>Status</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="subjectsTable">
+                        <!-- Subjects will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Subject Modal -->
+    <div id="addSubjectModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAddSubjectModal()">&times;</span>
+            <h2>Add New Subject</h2>
+            <form id="addSubjectForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="subjectName">Subject Name</label>
+                        <input type="text" id="subjectName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subjectCode">Subject Code</label>
+                        <input type="text" id="subjectCode" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="subjectDescription">Description</label>
+                    <textarea id="subjectDescription" rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="subjectCredits">Credits</label>
+                        <input type="number" id="subjectCredits" min="1" max="10" value="3">
+                    </div>
+                    <div class="form-group">
+                        <label for="subjectStatus">Status</label>
+                        <select id="subjectStatus" required>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeAddSubjectModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Add Subject</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let subjects = JSON.parse(localStorage.getItem('subjects')) || [];
+        let exams = JSON.parse(localStorage.getItem('exams')) || [];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize sample subjects if none exist
+            if (subjects.length === 0) {
+                subjects = [
+                    {
+                        id: 1,
+                        name: 'Web Design',
+                        code: 'WD101',
+                        description: 'Fundamentals of web design and development',
+                        credits: 3,
+                        status: 'active',
+                        createdAt: '2023-09-01',
+                        examsCount: 2
+                    },
+                    {
+                        id: 2,
+                        name: 'Programming',
+                        code: 'PRG201',
+                        description: 'Introduction to programming concepts',
+                        credits: 4,
+                        status: 'active',
+                        createdAt: '2023-09-01',
+                        examsCount: 1
+                    },
+                    {
+                        id: 3,
+                        name: 'Database Management',
+                        code: 'DB301',
+                        description: 'Database design and management principles',
+                        credits: 3,
+                        status: 'active',
+                        createdAt: '2023-09-15',
+                        examsCount: 0
+                    }
+                ];
+                localStorage.setItem('subjects', JSON.stringify(subjects));
+            }
+
+            loadSubjects();
+            
+            // Add subject form submission
+            document.getElementById('addSubjectForm').addEventListener('submit', handleAddSubject);
+        });
+
+        function loadSubjects() {
+            updateSubjectStats();
+            renderSubjectsTable();
+        }
+
+        function updateSubjectStats() {
+            const totalSubjects = subjects.length;
+            const activeSubjects = subjects.filter(s => s.status === 'active').length;
+            
+            // Calculate exams per subject
+            const totalExams = exams.length;
+            const examsPerSubject = totalSubjects > 0 ? (totalExams / totalSubjects).toFixed(1) : 0;
+            
+            // Find popular subject
+            const subjectExamCounts = {};
+            exams.forEach(exam => {
+                subjectExamCounts[exam.subject] = (subjectExamCounts[exam.subject] || 0) + 1;
+            });
+            
+            let popularSubject = '-';
+            let maxExams = 0;
+            for (const [subject, count] of Object.entries(subjectExamCounts)) {
+                if (count > maxExams) {
+                    maxExams = count;
+                    popularSubject = subject;
+                }
+            }
+
+            document.getElementById('totalSubjectsCount').textContent = totalSubjects;
+            document.getElementById('activeSubjectsCount').textContent = activeSubjects;
+            document.getElementById('examsPerSubject').textContent = examsPerSubject;
+            document.getElementById('popularSubject').textContent = popularSubject;
+        }
+
+        function renderSubjectsTable() {
+            const table = document.getElementById('subjectsTable');
+            const statusFilter = document.getElementById('statusFilter').value;
+            const searchTerm = document.getElementById('searchSubject').value.toLowerCase();
+
+            let filteredSubjects = subjects.filter(subject => {
+                const matchesStatus = !statusFilter || subject.status === statusFilter;
+                const matchesSearch = !searchTerm || 
+                    subject.name.toLowerCase().includes(searchTerm) ||
+                    subject.code.toLowerCase().includes(searchTerm) ||
+                    subject.description.toLowerCase().includes(searchTerm);
+                
+                return matchesStatus && matchesSearch;
+            });
+
+            table.innerHTML = '';
+
+            filteredSubjects.forEach(subject => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${subject.id}</td>
+                    <td>
+                        <strong>${subject.name}</strong>
+                    </td>
+                    <td>${subject.code}</td>
+                    <td>${subject.description}</td>
+                    <td>
+                        <span class="exam-count">${subject.examsCount || 0}</span>
+                    </td>
+                    <td>
+                        <span class="status-badge ${subject.status === 'active' ? 'bg-success' : 'bg-warning'}">
+                            ${subject.status}
+                        </span>
+                    </td>
+                    <td>${new Date(subject.createdAt).toLocaleDateString()}</td>
+                    <td>
+                        <button class="btn-secondary" onclick="editSubject(${subject.id})">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <button class="btn-danger" onclick="deleteSubject(${subject.id})">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    </td>
+                `;
+                table.appendChild(row);
+            });
+
+            // Add CSS for exam count
+            if (!document.querySelector('.exam-count-styles')) {
+                const style = document.createElement('style');
+                style.className = 'exam-count-styles';
+                style.textContent = `
+                    .exam-count {
+                        background-color: var(--primary-color);
+                        color: white;
+                        padding: 0.25rem 0.5rem;
+                        border-radius: 10px;
+                        font-size: 0.8rem;
+                        font-weight: 600;
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+
+        function filterSubjects() {
+            renderSubjectsTable();
+        }
+
+        function searchSubjects() {
+            renderSubjectsTable();
+        }
+
+        function showAddSubjectModal() {
+            document.getElementById('addSubjectModal').style.display = 'block';
+        }
+
+        function closeAddSubjectModal() {
+            document.getElementById('addSubjectModal').style.display = 'none';
+            document.getElementById('addSubjectForm').reset();
+        }
+
+        function handleAddSubject(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('subjectName').value;
+            const code = document.getElementById('subjectCode').value;
+            const description = document.getElementById('subjectDescription').value;
+            const credits = document.getElementById('subjectCredits').value;
+            const status = document.getElementById('subjectStatus').value;
+
+            // Check if subject code already exists
+            if (subjects.find(s => s.code === code)) {
+                alert('Subject code already exists!');
+                return;
+            }
+
+            // Create new subject
+            const newSubject = {
+                id: subjects.length > 0 ? Math.max(...subjects.map(s => s.id)) + 1 : 1,
+                name: name,
+                code: code,
+                description: description,
+                credits: parseInt(credits),
+                status: status,
+                createdAt: new Date().toISOString().split('T')[0],
+                examsCount: 0
+            };
+
+            subjects.push(newSubject);
+            localStorage.setItem('subjects', JSON.stringify(subjects));
+
+            showNotification('Subject added successfully!', 'success');
+            closeAddSubjectModal();
+            loadSubjects();
+        }
+
+        function editSubject(subjectId) {
+            const subject = subjects.find(s => s.id === subjectId);
+            if (subject) {
+                // In a real application, you would open an edit modal
+                showNotification(`Editing subject: ${subject.name}`, 'success');
+                // For now, we'll just show a notification
+            }
+        }
+
+        function deleteSubject(subjectId) {
+            const subject = subjects.find(s => s.id === subjectId);
+            if (subject) {
+                // Check if subject has exams
+                const subjectExams = exams.filter(e => e.subject === subject.name);
+                if (subjectExams.length > 0) {
+                    alert(`Cannot delete subject "${subject.name}" because it has ${subjectExams.length} exam(s) associated with it.`);
+                    return;
+                }
+
+                if (confirm(`Are you sure you want to delete subject: ${subject.name}?`)) {
+                    subjects = subjects.filter(s => s.id !== subjectId);
+                    localStorage.setItem('subjects', JSON.stringify(subjects));
+                    showNotification('Subject deleted successfully!', 'success');
+                    loadSubjects();
+                }
+            }
+        }
+
+        function refreshSubjects() {
+            loadSubjects();
+            showNotification('Subjects list refreshed!', 'success');
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 3000);
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = '../index.html';
+        }
+    </script>
+</body>
+</html>

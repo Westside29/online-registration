@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Questions - Online Examination System</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-graduation-cap"></i> Exam System</h2>
+                <div class="user-info">
+                    <div class="user-avatar" id="examinerAvatar">MO</div>
+                    <div>
+                        <div class="user-name" id="examinerName">Mofolo Examiner</div>
+                        <div class="user-role">Examiner</div>
+                    </div>
+                </div>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="menu-item">
+                    <a href="examiner-dashboard.html">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="create-exam.html">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Create Exam</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="manage-questions.html" class="active">
+                        <i class="fas fa-question-circle"></i>
+                        <span>Manage Questions</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="exam-schedule.html">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Exam Schedule</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="view-submissions.html">
+                        <i class="fas fa-tasks"></i>
+                        <span>View Submissions</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-header">
+                <h1>Manage Questions</h1>
+                <div class="user-actions">
+                    <div class="notification-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge" id="notificationCount">0</span>
+                    </div>
+                    <button class="btn-secondary" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- Question Statistics -->
+            <div class="dashboard-cards">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Total Questions</div>
+                        <div class="card-icon">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="totalQuestions">0</div>
+                    <div class="card-description">All questions</div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">My Questions</div>
+                        <div class="card-icon">
+                            <i class="fas fa-user-edit"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="myQuestions">0</div>
+                    <div class="card-description">Created by me</div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Active Questions</div>
+                        <div class="card-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="activeQuestions">0</div>
+                    <div class="card-description">In active exams</div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Question Bank</div>
+                        <div class="card-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="questionBank">0</div>
+                    <div class="card-description">Available questions</div>
+                </div>
+            </div>
+
+            <!-- Filters and Actions -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h2>Question Management</h2>
+                </div>
+                <div class="filter-row">
+                    <div class="form-group">
+                        <label for="examFilter">Filter by Exam</label>
+                        <select id="examFilter" onchange="filterQuestions()">
+                            <option value="">All Exams</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="subjectFilter">Filter by Subject</label>
+                        <select id="subjectFilter" onchange="filterQuestions()">
+                            <option value="">All Subjects</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="difficultyFilter">Filter by Difficulty</label>
+                        <select id="difficultyFilter" onchange="filterQuestions()">
+                            <option value="">All Levels</option>
+                            <option value="easy">Easy</option>
+                            <option value="medium">Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="searchQuestion">Search Questions</label>
+                        <input type="text" id="searchQuestion" placeholder="Search question text..." onkeyup="filterQuestions()">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Questions Table -->
+            <div class="table-container">
+                <div class="table-header">
+                    <h2>Question Bank</h2>
+                    <div class="table-actions">
+                        <button class="btn-success" onclick="showAddQuestionModal()">
+                            <i class="fas fa-plus"></i> Add Question
+                        </button>
+                        <button class="btn-secondary" onclick="importQuestions()">
+                            <i class="fas fa-file-import"></i> Import
+                        </button>
+                        <button class="btn-secondary" onclick="exportQuestions()">
+                            <i class="fas fa-file-export"></i> Export
+                        </button>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Question</th>
+                            <th>Exam</th>
+                            <th>Subject</th>
+                            <th>Type</th>
+                            <th>Difficulty</th>
+                            <th>Marks</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="questionsTable">
+                        <!-- Questions will be populated by JavaScript -->
+                    </tbody>
+                </table>
+                <div class="table-footer">
+                    <div class="pagination">
+                        <button class="btn-secondary" id="prevPage" disabled>
+                            <i class="fas fa-chevron-left"></i> Previous
+                        </button>
+                        <span id="pageInfo">Page 1 of 1</span>
+                        <button class="btn-secondary" id="nextPage" disabled>
+                            Next <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Question Modal -->
+    <div id="addQuestionModal" class="modal">
+        <div class="modal-content large-modal">
+            <span class="close" onclick="closeAddQuestionModal()">&times;</span>
+            <h2>Add New Question</h2>
+            <form id="addQuestionForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="questionExam">Exam</label>
+                        <select id="questionExam" required onchange="updateQuestionSubject()">
+                            <option value="">Select Exam</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="questionSubject">Subject</label>
+                        <input type="text" id="questionSubject" readonly>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="questionText">Question Text</label>
+                    <textarea id="questionText" rows="3" required placeholder="Enter the question..."></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="questionType">Question Type</label>
+                        <select id="questionType" required onchange="toggleQuestionOptions()">
+                            <option value="multiple_choice">Multiple Choice</option>
+                            <option value="true_false">True/False</option>
+                            <option value="short_answer">Short Answer</option>
+                            <option value="essay">Essay</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="questionDifficulty">Difficulty Level</label>
+                        <select id="questionDifficulty" required>
+                            <option value="easy">Easy</option>
+                            <option value="medium">Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="questionMarks">Marks</label>
+                        <input type="number" id="questionMarks" min="1" max="20" value="5" required>
+                    </div>
+                </div>
+
+                <!-- Multiple Choice Options -->
+                <div id="multipleChoiceOptions" class="question-options">
+                    <h4>Options</h4>
+                    <div class="options-container">
+                        <div class="option-row">
+                            <input type="radio" name="correctOption" value="0" required>
+                            <input type="text" class="option-input" placeholder="Option A" required>
+                            <button type="button" class="btn-danger btn-sm" onclick="removeOption(this)" disabled>
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="option-row">
+                            <input type="radio" name="correctOption" value="1" required>
+                            <input type="text" class="option-input" placeholder="Option B" required>
+                            <button type="button" class="btn-danger btn-sm" onclick="removeOption(this)" disabled>
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="option-row">
+                            <input type="radio" name="correctOption" value="2" required>
+                            <input type="text" class="option-input" placeholder="Option C" required>
+                            <button type="button" class="btn-danger btn-sm" onclick="removeOption(this)">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="option-row">
+                            <input type="radio" name="correctOption" value="3" required>
+                            <input type="text" class="option-input" placeholder="Option D" required>
+                            <button type="button" class="btn-danger btn-sm" onclick="removeOption(this)">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-secondary btn-sm" onclick="addOption()">
+                        <i class="fas fa-plus"></i> Add Option
+                    </button>
+                </div>
+
+                <!-- True/False Options -->
+                <div id="trueFalseOptions" class="question-options" style="display: none;">
+                    <h4>Correct Answer</h4>
+                    <div class="form-row">
+                        <label>
+                            <input type="radio" name="trueFalseAnswer" value="true" required> True
+                        </label>
+                        <label>
+                            <input type="radio" name="trueFalseAnswer" value="false" required> False
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Short Answer Options -->
+                <div id="shortAnswerOptions" class="question-options" style="display: none;">
+                    <h4>Expected Answer</h4>
+                    <input type="text" id="shortAnswer" placeholder="Enter expected answer...">
+                </div>
+
+                <!-- Essay Options -->
+                <div id="essayOptions" class="question-options" style="display: none;">
+                    <h4>Essay Guidelines</h4>
+                    <textarea id="essayGuidelines" rows="3" placeholder="Enter guidelines for evaluators..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="questionExplanation">Explanation (Optional)</label>
+                    <textarea id="questionExplanation" rows="2" placeholder="Add explanation for the correct answer..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeAddQuestionModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Add Question</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Question Modal -->
+    <div id="editQuestionModal" class="modal">
+        <div class="modal-content large-modal">
+            <span class="close" onclick="closeEditQuestionModal()">&times;</span>
+            <h2>Edit Question</h2>
+            <form id="editQuestionForm">
+                <input type="hidden" id="editQuestionId">
+                <!-- Same form structure as add question -->
+                <div id="editFormContent">
+                    <!-- Content will be populated by JavaScript -->
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeEditQuestionModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Update Question</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Initialize data
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+            
+            if (!currentUser || currentUser.type !== 'examiner') {
+                window.location.href = '../index.html';
+                return;
+            }
+            
+            // Load examiner info
+            document.getElementById('examinerName').textContent = currentUser.name;
+            document.getElementById('examinerAvatar').textContent = 
+                currentUser.name.split(' ').map(n => n[0]).join('').toUpperCase();
+            
+            initializeQuestionsPage();
+        });
+
+        let questions = [];
+        let exams = [];
+        let currentPage = 1;
+        const questionsPerPage = 10;
+        let filteredQuestions = [];
+        let currentQuestion = null;
+
+        function initializeQuestionsPage() {
+            // Load data from localStorage
+            exams = JSON.parse(localStorage.getItem('exams')) || [];
+            
+            // Extract questions from exams
+            questions = [];
+            exams.forEach(exam => {
+                if (exam.questions && exam.questions.length > 0) {
+                    exam.questions.forEach(question => {
+                        questions.push({
+                            ...question,
+                            examId: exam.id,
+                            examTitle: exam.title,
+                            subjectName: exam.subjectName
+                        });
+                    });
+                }
+            });
+            
+            console.log("Loaded questions:", questions);
+            
+            loadQuestions();
+            populateExamFilter();
+            populateSubjectFilter();
+            setupPagination();
+            
+            // Form submissions
+            document.getElementById('addQuestionForm').addEventListener('submit', handleAddQuestion);
+            document.getElementById('editQuestionForm').addEventListener('submit', handleEditQuestion);
+        }
+
+        function loadQuestions() {
+            const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+            
+            // Filter questions for exams created by current examiner
+            const examinerExams = exams.filter(exam => exam.examinerId === currentUser.id);
+            const examinerExamIds = examinerExams.map(exam => exam.id);
+            
+            filteredQuestions = questions.filter(question => 
+                examinerExamIds.includes(question.examId)
+            );
+            
+            console.log("Filtered questions:", filteredQuestions);
+            
+            updateQuestionStats();
+            renderQuestionsTable();
+            updatePagination();
+            populateExamDropdown();
+        }
+
+        function updateQuestionStats() {
+            const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+            const examinerExams = exams.filter(exam => exam.examinerId === currentUser.id);
+            const examinerExamIds = examinerExams.map(exam => exam.id);
+            
+            const totalQuestions = questions.length;
+            const myQuestions = questions.filter(q => examinerExamIds.includes(q.examId)).length;
+            const activeQuestions = myQuestions; // All questions are considered active in this system
+            const questionBank = myQuestions;
+
+            document.getElementById('totalQuestions').textContent = totalQuestions;
+            document.getElementById('myQuestions').textContent = myQuestions;
+            document.getElementById('activeQuestions').textContent = activeQuestions;
+            document.getElementById('questionBank').textContent = questionBank;
+        }
+
+        function populateExamFilter() {
+            const examFilter = document.getElementById('examFilter');
+            const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+            const examinerExams = exams.filter(exam => exam.examinerId === currentUser.id);
+            
+            examFilter.innerHTML = '<option value="">All Exams</option>';
+            examinerExams.forEach(exam => {
+                const option = document.createElement('option');
+                option.value = exam.id;
+                option.textContent = exam.title;
+                examFilter.appendChild(option);
+            });
+        }
+
+        function populateSubjectFilter() {
+            const subjectFilter = document.getElementById('subjectFilter');
+            const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+            const examinerExams = exams.filter(exam => exam.examinerId === currentUser.id);
+            const uniqueSubjects = [...new Set(examinerExams.map(exam => exam.subjectName))];
+            
+            subjectFilter.innerHTML = '<option value="">All Subjects</option>';
+            uniqueSubjects.forEach(subject => {
+                if (subject) {
+                    const option = document.createElement('option');
+                    option.value = subject;
+                    option.textContent = subject;
+                    subjectFilter.appendChild(option);
+                }
+            });
+        }
+
+        function populateExamDropdown() {
+            const questionExam = document.getElementById('questionExam');
+            const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+            const examinerExams = exams.filter(exam => exam.examinerId === currentUser.id);
+            
+            questionExam.innerHTML = '<option value="">Select Exam</option>';
+            examinerExams.forEach(exam => {
+                const option = document.createElement('option');
+                option.value = exam.id;
+                option.textContent = exam.title;
+                questionExam.appendChild(option);
+            });
+        }
+
+        function renderQuestionsTable() {
+            const table = document.getElementById('questionsTable');
+            const startIndex = (currentPage - 1) * questionsPerPage;
+            const endIndex = startIndex + questionsPerPage;
+            const questionsToShow = filteredQuestions.slice(startIndex, endIndex);
+
+            table.innerHTML = '';
+
+            if (questionsToShow.length === 0) {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td colspan="7" class="text-center">
+                        <div class="empty-state">
+                            <i class="fas fa-question-circle"></i>
+                            <h4>No Questions Found</h4>
+                            <p>There are no questions matching your criteria.</p>
+                            <button class="btn-primary mt-2" onclick="showAddQuestionModal()">
+                                <i class="fas fa-plus"></i> Add Your First Question
+                            </button>
+                        </div>
+                    </td>
+                `;
+                table.appendChild(row);
+                return;
+            }
+
+            questionsToShow.forEach(question => {
+                const exam = exams.find(e => e.id === question.examId);
+                const questionText = question.text.length > 100 ? 
+                    question.text.substring(0, 100) + '...' : question.text;
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>
+                        <div class="question-preview">
+                            <strong>${questionText}</strong>
+                            ${question.options && question.options.length > 0 ? `
+                                <div class="options-preview mt-1">
+                                    ${question.options.slice(0, 2).map((opt, idx) => `
+                                        <small>${String.fromCharCode(65 + idx)}. ${opt}</small><br>
+                                    `).join('')}
+                                    ${question.options.length > 2 ? `<small>+${question.options.length - 2} more options</small>` : ''}
+                                </div>
+                            ` : ''}
+                        </div>
+                    </td>
+                    <td>${exam ? exam.title : 'N/A'}</td>
+                    <td>${question.subjectName || 'N/A'}</td>
+                    <td>
+                        <span class="question-type-badge type-${question.type || 'multiple_choice'}">
+                            ${getQuestionTypeText(question.type)}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="difficulty-badge difficulty-${question.difficulty || 'medium'}">
+                            ${question.difficulty || 'Medium'}
+                        </span>
+                    </td>
+                    <td>${question.marks || 5}</td>
+                    <td>
+                        <div class="action-buttons-small">
+                            <button class="btn-outline btn-sm" onclick="editQuestion('${question.examId}', ${question.id})">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="btn-danger btn-sm" onclick="deleteQuestion('${question.examId}', ${question.id})">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                            <button class="btn-success btn-sm" onclick="previewQuestion(${JSON.stringify(question).replace(/"/g, '&quot;')})">
+                                <i class="fas fa-eye"></i> Preview
+                            </button>
+                        </div>
+                    </td>
+                `;
+                table.appendChild(row);
+            });
+        }
+
+        function getQuestionTypeText(type) {
+            const types = {
+                'multiple_choice': 'Multiple Choice',
+                'true_false': 'True/False',
+                'short_answer': 'Short Answer',
+                'essay': 'Essay'
+            };
+            return types[type] || 'Multiple Choice';
+        }
+
+        function filterQuestions() {
+            const examFilter = document.getElementById('examFilter').value;
+            const subjectFilter = document.getElementById('subjectFilter').value;
+            const difficultyFilter = document.getElementById('difficultyFilter').value;
+            const searchTerm = document.getElementById('searchQuestion').value.toLowerCase();
+
+            const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+            const examinerExams = exams.filter(exam => exam.examinerId === currentUser.id);
+            const examinerExamIds = examinerExams.map(exam => exam.id);
+            
+            filteredQuestions = questions.filter(question => {
+                if (!examinerExamIds.includes(question.examId)) return false;
+                
+                const exam = exams.find(e => e.id === question.examId);
+                
+                const matchesExam = !examFilter || question.examId === parseInt(examFilter);
+                const matchesSubject = !subjectFilter || question.subjectName === subjectFilter;
+                const matchesDifficulty = !difficultyFilter || question.difficulty === difficultyFilter;
+                const matchesSearch = !searchTerm || 
+                    question.text.toLowerCase().includes(searchTerm);
+                
+                return matchesExam && matchesSubject && matchesDifficulty && matchesSearch;
+            });
+
+            currentPage = 1;
+            renderQuestionsTable();
+            updatePagination();
+        }
+
+        function setupPagination() {
+            document.getElementById('prevPage').addEventListener('click', goToPrevPage);
+            document.getElementById('nextPage').addEventListener('click', goToNextPage);
+        }
+
+        function goToPrevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                renderQuestionsTable();
+                updatePagination();
+            }
+        }
+
+        function goToNextPage() {
+            const totalPages = Math.ceil(filteredQuestions.length / questionsPerPage);
+            if (currentPage < totalPages) {
+                currentPage++;
+                renderQuestionsTable();
+                updatePagination();
+            }
+        }
+
+        function updatePagination() {
+            const totalPages = Math.ceil(filteredQuestions.length / questionsPerPage);
+            const prevBtn = document.getElementById('prevPage');
+            const nextBtn = document.getElementById('nextPage');
+            const pageInfo = document.getElementById('pageInfo');
+
+            prevBtn.disabled = currentPage === 1;
+            nextBtn.disabled = currentPage === totalPages || totalPages === 0;
+            pageInfo.textContent = `Page ${currentPage} of ${totalPages || 1}`;
+        }
+
+        function showAddQuestionModal() {
+            document.getElementById('addQuestionModal').style.display = 'block';
+        }
+
+        function closeAddQuestionModal() {
+            document.getElementById('addQuestionModal').style.display = 'none';
+            document.getElementById('addQuestionForm').reset();
+            // Reset to multiple choice view
+            toggleQuestionOptions();
+        }
+
+        function updateQuestionSubject() {
+            const examId = document.getElementById('questionExam').value;
+            const exam = exams.find(e => e.id === parseInt(examId));
+            if (exam) {
+                document.getElementById('questionSubject').value = exam.subjectName;
+            } else {
+                document.getElementById('questionSubject').value = '';
+            }
+        }
+
+        function toggleQuestionOptions() {
+            const questionType = document.getElementById('questionType').value;
+            
+            // Hide all options
+            document.getElementById('multipleChoiceOptions').style.display = 'none';
+            document.getElementById('trueFalseOptions').style.display = 'none';
+            document.getElementById('shortAnswerOptions').style.display = 'none';
+            document.getElementById('essayOptions').style.display = 'none';
+            
+            // Show selected options
+            document.getElementById(questionType + 'Options').style.display = 'block';
+        }
+
+        function addOption() {
+            const optionsContainer = document.querySelector('.options-container');
+            const optionCount = optionsContainer.children.length;
+            
+            if (optionCount >= 6) {
+                showNotification('Maximum 6 options allowed', 'error');
+                return;
+            }
+            
+            const optionRow = document.createElement('div');
+            optionRow.className = 'option-row';
+            optionRow.innerHTML = `
+                <input type="radio" name="correctOption" value="${optionCount}" required>
+                <input type="text" class="option-input" placeholder="Option ${String.fromCharCode(65 + optionCount)}" required>
+                <button type="button" class="btn-danger btn-sm" onclick="removeOption(this)">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            optionsContainer.appendChild(optionRow);
+        }
+
+        function removeOption(button) {
+            const optionRow = button.parentElement;
+            if (document.querySelectorAll('.option-row').length > 2) {
+                optionRow.remove();
+                // Update radio button values
+                document.querySelectorAll('.option-row').forEach((row, index) => {
+                    row.querySelector('input[type="radio"]').value = index;
+                });
+            }
+        }
+
+        function handleAddQuestion(e) {
+            e.preventDefault();
+
+            const examId = parseInt(document.getElementById('questionExam').value);
+            const questionText = document.getElementById('questionText').value;
+            const questionType = document.getElementById('questionType').value;
+            const difficulty = document.getElementById('questionDifficulty').value;
+            const marks = parseInt(document.getElementById('questionMarks').value);
+            const explanation = document.getElementById('questionExplanation').value;
+
+            let correctAnswer;
+            let options = [];
+
+            switch(questionType) {
+                case 'multiple_choice':
+                    const optionInputs = document.querySelectorAll('.option-input');
+                    options = Array.from(optionInputs).map(input => input.value);
+                    correctAnswer = parseInt(document.querySelector('input[name="correctOption"]:checked').value);
+                    break;
+                case 'true_false':
+                    options = ['True', 'False'];
+                    correctAnswer = document.querySelector('input[name="trueFalseAnswer"]:checked').value === 'true' ? 0 : 1;
+                    break;
+                case 'short_answer':
+                    options = [document.getElementById('shortAnswer').value];
+                    correctAnswer = 0;
+                    break;
+                case 'essay':
+                    options = [document.getElementById('essayGuidelines').value];
+                    correctAnswer = 0;
+                    break;
+            }
+
+            // Create new question
+            const newQuestion = {
+                id: Date.now(), // Simple ID generation
+                text: questionText,
+                type: questionType,
+                options: options,
+                correctAnswer: correctAnswer,
+                difficulty: difficulty,
+                marks: marks,
+                explanation: explanation
+            };
+
+            // Add question to exam
+            const examIndex = exams.findIndex(e => e.id === examId);
+            if (examIndex !== -1) {
+                if (!exams[examIndex].questions) {
+                    exams[examIndex].questions = [];
+                }
+                exams[examIndex].questions.push(newQuestion);
+                localStorage.setItem('exams', JSON.stringify(exams));
+            }
+
+            showNotification('Question added successfully!', 'success');
+            closeAddQuestionModal();
+            initializeQuestionsPage(); // Reload questions
+        }
+
+        function editQuestion(examId, questionId) {
+            const exam = exams.find(e => e.id === parseInt(examId));
+            if (!exam || !exam.questions) return;
+            
+            currentQuestion = exam.questions.find(q => q.id === questionId);
+            if (!currentQuestion) return;
+
+            const modal = document.getElementById('editQuestionModal');
+            const formContent = document.getElementById('editFormContent');
+            
+            document.getElementById('editQuestionId').value = questionId;
+            
+            // Populate edit form
+            formContent.innerHTML = `
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Exam</label>
+                        <div class="form-value">
+                            ${exam.title}
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <div class="form-value">
+                            ${exam.subjectName}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editQuestionText">Question Text</label>
+                    <textarea id="editQuestionText" rows="3" required>${currentQuestion.text}</textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editQuestionType">Question Type</label>
+                        <select id="editQuestionType" required onchange="toggleEditQuestionOptions()">
+                            <option value="multiple_choice" ${currentQuestion.type === 'multiple_choice' ? 'selected' : ''}>Multiple Choice</option>
+                            <option value="true_false" ${currentQuestion.type === 'true_false' ? 'selected' : ''}>True/False</option>
+                            <option value="short_answer" ${currentQuestion.type === 'short_answer' ? 'selected' : ''}>Short Answer</option>
+                            <option value="essay" ${currentQuestion.type === 'essay' ? 'selected' : ''}>Essay</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editQuestionDifficulty">Difficulty Level</label>
+                        <select id="editQuestionDifficulty" required>
+                            <option value="easy" ${currentQuestion.difficulty === 'easy' ? 'selected' : ''}>Easy</option>
+                            <option value="medium" ${currentQuestion.difficulty === 'medium' ? 'selected' : ''}>Medium</option>
+                            <option value="hard" ${currentQuestion.difficulty === 'hard' ? 'selected' : ''}>Hard</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editQuestionMarks">Marks</label>
+                        <input type="number" id="editQuestionMarks" value="${currentQuestion.marks || 5}" min="1" max="20" required>
+                    </div>
+                </div>
+
+                <div id="editQuestionOptionsContainer">
+                    <!-- Options will be populated based on question type -->
+                </div>
+
+                <div class="form-group">
+                    <label for="editQuestionExplanation">Explanation</label>
+                    <textarea id="editQuestionExplanation" rows="2">${currentQuestion.explanation || ''}</textarea>
+                </div>
+            `;
+
+            // Populate options based on question type
+            toggleEditQuestionOptions();
+            
+            modal.style.display = 'block';
+        }
+
+        function toggleEditQuestionOptions() {
+            const questionType = document.getElementById('editQuestionType').value;
+            const container = document.getElementById('editQuestionOptionsContainer');
+            
+            let optionsHTML = '';
+            
+            switch(questionType) {
+                case 'multiple_choice':
+                    optionsHTML = `
+                        <div class="question-options">
+                            <h4>Options</h4>
+                            <div class="options-container" id="editOptionsContainer">
+                                ${currentQuestion.options.map((option, index) => `
+                                    <div class="option-row">
+                                        <input type="radio" name="editCorrectOption" value="${index}" ${index === currentQuestion.correctAnswer ? 'checked' : ''} required>
+                                        <input type="text" class="option-input" value="${option}" required>
+                                        <button type="button" class="btn-danger btn-sm" onclick="removeEditOption(this)" ${currentQuestion.options.length <= 2 ? 'disabled' : ''}>
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <button type="button" class="btn-secondary btn-sm" onclick="addEditOption()">
+                                <i class="fas fa-plus"></i> Add Option
+                            </button>
+                        </div>
+                    `;
+                    break;
+                case 'true_false':
+                    optionsHTML = `
+                        <div class="question-options">
+                            <h4>Correct Answer</h4>
+                            <div class="form-row">
+                                <label>
+                                    <input type="radio" name="editTrueFalseAnswer" value="true" ${currentQuestion.correctAnswer === 0 ? 'checked' : ''} required> True
+                                </label>
+                                <label>
+                                    <input type="radio" name="editTrueFalseAnswer" value="false" ${currentQuestion.correctAnswer === 1 ? 'checked' : ''} required> False
+                                </label>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                case 'short_answer':
+                    optionsHTML = `
+                        <div class="question-options">
+                            <h4>Expected Answer</h4>
+                            <input type="text" id="editShortAnswer" value="${currentQuestion.options[0] || ''}" placeholder="Enter expected answer...">
+                        </div>
+                    `;
+                    break;
+                case 'essay':
+                    optionsHTML = `
+                        <div class="question-options">
+                            <h4>Essay Guidelines</h4>
+                            <textarea id="editEssayGuidelines" rows="3" placeholder="Enter guidelines for evaluators...">${currentQuestion.options[0] || ''}</textarea>
+                        </div>
+                    `;
+                    break;
+            }
+            
+            container.innerHTML = optionsHTML;
+        }
+
+        function addEditOption() {
+            const optionsContainer = document.getElementById('editOptionsContainer');
+            const optionCount = optionsContainer.children.length;
+            
+            if (optionCount >= 6) {
+                showNotification('Maximum 6 options allowed', 'error');
+                return;
+            }
+            
+            const optionRow = document.createElement('div');
+            optionRow.className = 'option-row';
+            optionRow.innerHTML = `
+                <input type="radio" name="editCorrectOption" value="${optionCount}" required>
+                <input type="text" class="option-input" placeholder="Option ${String.fromCharCode(65 + optionCount)}" required>
+                <button type="button" class="btn-danger btn-sm" onclick="removeEditOption(this)">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            optionsContainer.appendChild(optionRow);
+        }
+
+        function removeEditOption(button) {
+            const optionRow = button.parentElement;
+            if (document.querySelectorAll('#editOptionsContainer .option-row').length > 2) {
+                optionRow.remove();
+                // Update radio button values
+                document.querySelectorAll('#editOptionsContainer .option-row').forEach((row, index) => {
+                    row.querySelector('input[type="radio"]').value = index;
+                });
+            }
+        }
+
+        function handleEditQuestion(e) {
+            e.preventDefault();
+
+            const questionText = document.getElementById('editQuestionText').value;
+            const questionType = document.getElementById('editQuestionType').value;
+            const difficulty = document.getElementById('editQuestionDifficulty').value;
+            const marks = parseInt(document.getElementById('editQuestionMarks').value);
+            const explanation = document.getElementById('editQuestionExplanation').value;
+
+            let correctAnswer;
+            let options = [];
+
+            switch(questionType) {
+                case 'multiple_choice':
+                    const optionInputs = document.querySelectorAll('#editOptionsContainer .option-input');
+                    options = Array.from(optionInputs).map(input => input.value);
+                    correctAnswer = parseInt(document.querySelector('input[name="editCorrectOption"]:checked').value);
+                    break;
+                case 'true_false':
+                    options = ['True', 'False'];
+                    correctAnswer = document.querySelector('input[name="editTrueFalseAnswer"]:checked').value === 'true' ? 0 : 1;
+                    break;
+                case 'short_answer':
+                    options = [document.getElementById('editShortAnswer').value];
+                    correctAnswer = 0;
+                    break;
+                case 'essay':
+                    options = [document.getElementById('editEssayGuidelines').value];
+                    correctAnswer = 0;
+                    break;
+            }
+
+            // Find and update the question
+            exams.forEach(exam => {
+                if (exam.questions) {
+                    const questionIndex = exam.questions.findIndex(q => q.id === currentQuestion.id);
+                    if (questionIndex !== -1) {
+                        exam.questions[questionIndex] = {
+                            ...exam.questions[questionIndex],
+                            text: questionText,
+                            type: questionType,
+                            options: options,
+                            correctAnswer: correctAnswer,
+                            difficulty: difficulty,
+                            marks: marks,
+                            explanation: explanation
+                        };
+                    }
+                }
+            });
+
+            localStorage.setItem('exams', JSON.stringify(exams));
+            showNotification('Question updated successfully!', 'success');
+            closeEditQuestionModal();
+            initializeQuestionsPage(); // Reload questions
+        }
+
+        function closeEditQuestionModal() {
+            document.getElementById('editQuestionModal').style.display = 'none';
+        }
+
+        function previewQuestion(questionData) {
+            const question = typeof questionData === 'string' ? JSON.parse(questionData) : questionData;
+            
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.style.display = 'block';
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <span class="close" onclick="this.parentElement.parentElement.remove()">&times;</span>
+                    <h2>Question Preview</h2>
+                    <div class="question-preview-full">
+                        <div class="preview-header">
+                            <span class="question-type-badge type-${question.type}">
+                                ${getQuestionTypeText(question.type)}
+                            </span>
+                            <span class="difficulty-badge difficulty-${question.difficulty}">
+                                ${question.difficulty}
+                            </span>
+                            <span class="marks-badge">${question.marks} marks</span>
+                        </div>
+                        <div class="preview-question">
+                            <h3>${question.text}</h3>
+                        </div>
+                        ${question.options && question.options.length > 0 ? `
+                            <div class="preview-options">
+                                ${question.options.map((option, index) => `
+                                    <div class="preview-option ${index === question.correctAnswer ? 'correct-answer' : ''}">
+                                        <span class="option-letter">${String.fromCharCode(65 + index)}</span>
+                                        <span class="option-text">${option}</span>
+                                        ${index === question.correctAnswer ? '<i class="fas fa-check correct-marker"></i>' : ''}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+                        ${question.explanation ? `
+                            <div class="preview-explanation">
+                                <h4>Explanation:</h4>
+                                <p>${question.explanation}</p>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        function deleteQuestion(examId, questionId) {
+            const exam = exams.find(e => e.id === parseInt(examId));
+            if (!exam || !exam.questions) return;
+
+            const question = exam.questions.find(q => q.id === questionId);
+            if (question && confirm(`Are you sure you want to delete this question?\n\n"${question.text.substring(0, 100)}..."`)) {
+                exam.questions = exam.questions.filter(q => q.id !== questionId);
+                localStorage.setItem('exams', JSON.stringify(exams));
+                showNotification('Question deleted successfully!', 'success');
+                initializeQuestionsPage(); // Reload questions
+            }
+        }
+
+        function importQuestions() {
+            showNotification('Question import functionality would be implemented here', 'success');
+        }
+
+        function exportQuestions() {
+            showNotification('Exporting questions...', 'success');
+            setTimeout(() => {
+                showNotification('Questions exported successfully!', 'success');
+            }, 2000);
+        }
+
+        function showNotification(message, type) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 20px;
+                background: ${type === 'success' ? '#d4edda' : '#f8d7da'};
+                color: ${type === 'success' ? '#155724' : '#721c24'};
+                border: 1px solid ${type === 'success' ? '#c3e6cb' : '#f5c6cb'};
+                border-radius: 5px;
+                z-index: 1000;
+                max-width: 300px;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            `;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                ${message}
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+            }, 3000);
+        }
+
+        function logout() {
+            sessionStorage.removeItem('currentUser');
+            window.location.href = '../index.html';
+        }
+
+        // Make functions globally available
+        window.showAddQuestionModal = showAddQuestionModal;
+        window.closeAddQuestionModal = closeAddQuestionModal;
+        window.closeEditQuestionModal = closeEditQuestionModal;
+        window.updateQuestionSubject = updateQuestionSubject;
+        window.toggleQuestionOptions = toggleQuestionOptions;
+        window.addOption = addOption;
+        window.removeOption = removeOption;
+        window.addEditOption = addEditOption;
+        window.removeEditOption = removeEditOption;
+        window.toggleEditQuestionOptions = toggleEditQuestionOptions;
+        window.editQuestion = editQuestion;
+        window.previewQuestion = previewQuestion;
+        window.deleteQuestion = deleteQuestion;
+        window.importQuestions = importQuestions;
+        window.exportQuestions = exportQuestions;
+        window.filterQuestions = filterQuestions;
+        window.logout = logout;
+    </script>
+</body>
+</html>

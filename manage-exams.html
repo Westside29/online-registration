@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Exams - Online Examination System</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-graduation-cap"></i> Exam System</h2>
+                <div class="user-info">
+                    <div class="user-avatar">SA</div>
+                    <div>
+                        <div class="user-name">System Administrator</div>
+                        <div class="user-role">Administrator</div>
+                    </div>
+                </div>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="menu-item">
+                    <a href="admin-dashboard.html">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="manage-users.html">
+                        <i class="fas fa-users"></i>
+                        <span>Manage Users</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="manage-subjects.html">
+                        <i class="fas fa-book"></i>
+                        <span>Manage Subjects</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="manage-exams.html" class="active">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Manage Exams</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="reports.html">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Reports</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-header">
+                <h1>Manage Exams</h1>
+                <div class="user-actions">
+                    <div class="notification-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">4</span>
+                    </div>
+                    <button class="btn-secondary" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- Exam Statistics -->
+            <div class="dashboard-cards">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Total Exams</div>
+                        <div class="card-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="totalExamsCount">0</div>
+                    <div class="card-description">All exams</div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Active Exams</div>
+                        <div class="card-icon">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="activeExamsCount">0</div>
+                    <div class="card-description">Currently available</div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Upcoming Exams</div>
+                        <div class="card-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="upcomingExamsCount">0</div>
+                    <div class="card-description">Scheduled exams</div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Completed Exams</div>
+                        <div class="card-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="completedExamsCount">0</div>
+                    <div class="card-description">Finished exams</div>
+                </div>
+            </div>
+
+            <!-- Exams Table -->
+            <div class="table-container">
+                <div class="table-header">
+                    <h2>All Exams</h2>
+                    <div class="table-actions">
+                        <button class="btn-success" onclick="showAddExamModal()">
+                            <i class="fas fa-plus"></i> Add Exam
+                        </button>
+                        <button class="btn-secondary" onclick="refreshExams()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+                <div class="table-filters">
+                    <div class="filter-group">
+                        <label for="statusFilter">Filter by Status:</label>
+                        <select id="statusFilter" onchange="filterExams()">
+                            <option value="">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                            <option value="upcoming">Upcoming</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="subjectFilter">Filter by Subject:</label>
+                        <select id="subjectFilter" onchange="filterExams()">
+                            <option value="">All Subjects</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="searchExam">Search:</label>
+                        <input type="text" id="searchExam" placeholder="Search exams..." onkeyup="searchExams()">
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Exam Title</th>
+                            <th>Subject</th>
+                            <th>Examiner</th>
+                            <th>Duration</th>
+                            <th>Questions</th>
+                            <th>Status</th>
+                            <th>Scheduled Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="examsTable">
+                        <!-- Exams will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Exam Modal -->
+    <div id="addExamModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAddExamModal()">&times;</span>
+            <h2>Add New Exam</h2>
+            <form id="addExamForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="examTitle">Exam Title</label>
+                        <input type="text" id="examTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="examSubject">Subject</label>
+                        <select id="examSubject" required>
+                            <option value="">Select Subject</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="examExaminer">Examiner</label>
+                        <select id="examExaminer" required>
+                            <option value="">Select Examiner</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="examDuration">Duration (minutes)</label>
+                        <input type="number" id="examDuration" min="5" max="180" value="60" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="examTotalMarks">Total Marks</label>
+                        <input type="number" id="examTotalMarks" min="10" max="200" value="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="examQuestionsCount">Number of Questions</label>
+                        <input type="number" id="examQuestionsCount" min="1" max="100" value="10" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="examScheduledDate">Scheduled Date</label>
+                        <input type="date" id="examScheduledDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="examStatus">Status</label>
+                        <select id="examStatus" required>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                            <option value="upcoming">Upcoming</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="examDescription">Description</label>
+                    <textarea id="examDescription" rows="3" placeholder="Optional exam description..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeAddExamModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Add Exam</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let exams = JSON.parse(localStorage.getItem('exams')) || [];
+        let subjects = JSON.parse(localStorage.getItem('subjects')) || [];
+        let users = JSON.parse(localStorage.getItem('users')) || [];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadExams();
+            populateSubjectFilter();
+            populateExaminerFilter();
+            
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('examScheduledDate').min = today;
+            
+            // Add exam form submission
+            document.getElementById('addExamForm').addEventListener('submit', handleAddExam);
+        });
+
+        function loadExams() {
+            updateExamStats();
+            renderExamsTable();
+        }
+
+        function updateExamStats() {
+            const totalExams = exams.length;
+            const activeExams = exams.filter(e => e.status === 'active').length;
+            const upcomingExams = exams.filter(e => e.status === 'upcoming').length;
+            const completedExams = exams.filter(e => e.status === 'completed').length;
+
+            document.getElementById('totalExamsCount').textContent = totalExams;
+            document.getElementById('activeExamsCount').textContent = activeExams;
+            document.getElementById('upcomingExamsCount').textContent = upcomingExams;
+            document.getElementById('completedExamsCount').textContent = completedExams;
+        }
+
+        function populateSubjectFilter() {
+            const subjectFilter = document.getElementById('subjectFilter');
+            const examSubject = document.getElementById('examSubject');
+            
+            // Get unique subjects from exams
+            const uniqueSubjects = [...new Set(exams.map(exam => exam.subject))];
+            
+            // Clear and populate both selects
+            [subjectFilter, examSubject].forEach(select => {
+                select.innerHTML = '<option value="">Select Subject</option>';
+                uniqueSubjects.forEach(subject => {
+                    const option = document.createElement('option');
+                    option.value = subject;
+                    option.textContent = subject;
+                    select.appendChild(option);
+                });
+            });
+        }
+
+        function populateExaminerFilter() {
+            const examExaminer = document.getElementById('examExaminer');
+            const examiners = users.filter(user => user.role === 'examiner');
+            
+            examExaminer.innerHTML = '<option value="">Select Examiner</option>';
+            examiners.forEach(examiner => {
+                const option = document.createElement('option');
+                option.value = examiner.name;
+                option.textContent = examiner.name;
+                examExaminer.appendChild(option);
+            });
+        }
+
+        function renderExamsTable() {
+            const table = document.getElementById('examsTable');
+            const statusFilter = document.getElementById('statusFilter').value;
+            const subjectFilter = document.getElementById('subjectFilter').value;
+            const searchTerm = document.getElementById('searchExam').value.toLowerCase();
+
+            let filteredExams = exams.filter(exam => {
+                const matchesStatus = !statusFilter || exam.status === statusFilter;
+                const matchesSubject = !subjectFilter || exam.subject === subjectFilter;
+                const matchesSearch = !searchTerm || 
+                    exam.title.toLowerCase().includes(searchTerm) ||
+                    exam.subject.toLowerCase().includes(searchTerm) ||
+                    exam.examiner.toLowerCase().includes(searchTerm);
+                
+                return matchesStatus && matchesSubject && matchesSearch;
+            });
+
+            table.innerHTML = '';
+
+            filteredExams.forEach(exam => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${exam.id}</td>
+                    <td>
+                        <strong>${exam.title}</strong>
+                    </td>
+                    <td>${exam.subject}</td>
+                    <td>${exam.examiner}</td>
+                    <td>${exam.duration} mins</td>
+                    <td>${exam.questionsCount}</td>
+                    <td>
+                        <span class="status-badge ${getStatusBadgeClass(exam.status)}">
+                            ${exam.status}
+                        </span>
+                    </td>
+                    <td>${exam.scheduledDate}</td>
+                    <td>
+                        <button class="btn-secondary" onclick="editExam(${exam.id})">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <button class="btn-danger" onclick="deleteExam(${exam.id})">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                        <button class="btn-success" onclick="viewExamDetails(${exam.id})">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                    </td>
+                `;
+                table.appendChild(row);
+            });
+        }
+
+        function getStatusBadgeClass(status) {
+            switch(status) {
+                case 'active': return 'bg-success';
+                case 'inactive': return 'bg-warning';
+                case 'upcoming': return 'bg-info';
+                case 'completed': return 'bg-secondary';
+                default: return 'bg-secondary';
+            }
+        }
+
+        function filterExams() {
+            renderExamsTable();
+        }
+
+        function searchExams() {
+            renderExamsTable();
+        }
+
+        function showAddExamModal() {
+            document.getElementById('addExamModal').style.display = 'block';
+        }
+
+        function closeAddExamModal() {
+            document.getElementById('addExamModal').style.display = 'none';
+            document.getElementById('addExamForm').reset();
+        }
+
+        function handleAddExam(e) {
+            e.preventDefault();
+
+            const title = document.getElementById('examTitle').value;
+            const subject = document.getElementById('examSubject').value;
+            const examiner = document.getElementById('examExaminer').value;
+            const duration = document.getElementById('examDuration').value;
+            const totalMarks = document.getElementById('examTotalMarks').value;
+            const questionsCount = document.getElementById('examQuestionsCount').value;
+            const scheduledDate = document.getElementById('examScheduledDate').value;
+            const status = document.getElementById('examStatus').value;
+            const description = document.getElementById('examDescription').value;
+
+            // Create new exam
+            const newExam = {
+                id: exams.length > 0 ? Math.max(...exams.map(e => e.id)) + 1 : 1,
+                title: title,
+                subject: subject,
+                examiner: examiner,
+                duration: parseInt(duration),
+                totalMarks: parseInt(totalMarks),
+                questionsCount: parseInt(questionsCount),
+                scheduledDate: scheduledDate,
+                status: status,
+                description: description,
+                dateCreated: new Date().toISOString().split('T')[0]
+            };
+
+            exams.push(newExam);
+            localStorage.setItem('exams', JSON.stringify(exams));
+
+            showNotification('Exam added successfully!', 'success');
+            closeAddExamModal();
+            loadExams();
+            populateSubjectFilter();
+        }
+
+        function editExam(examId) {
+            const exam = exams.find(e => e.id === examId);
+            if (exam) {
+                showNotification(`Editing exam: ${exam.title}`, 'success');
+                // In a real application, you would open an edit modal with pre-filled data
+            }
+        }
+
+        function deleteExam(examId) {
+            const exam = exams.find(e => e.id === examId);
+            if (exam && confirm(`Are you sure you want to delete exam: "${exam.title}"?`)) {
+                exams = exams.filter(e => e.id !== examId);
+                localStorage.setItem('exams', JSON.stringify(exams));
+                showNotification('Exam deleted successfully!', 'success');
+                loadExams();
+                populateSubjectFilter();
+            }
+        }
+
+        function viewExamDetails(examId) {
+            const exam = exams.find(e => e.id === examId);
+            if (exam) {
+                showNotification(`Viewing details for: ${exam.title}`, 'success');
+                // In a real application, you would navigate to an exam details page
+            }
+        }
+
+        function refreshExams() {
+            loadExams();
+            showNotification('Exams list refreshed!', 'success');
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 3000);
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = '../index.html';
+        }
+    </script>
+</body>
+</html>

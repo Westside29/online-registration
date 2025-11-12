@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Online Examination System</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2><i class="fas fa-graduation-cap"></i> Exam System</h2>
+        <div class="user-info">
+          <div class="user-avatar" id="adminAvatar">SA</div>
+          <div>
+            <div class="user-name" id="adminName">System Administrator</div>
+            <div class="user-role">Administrator</div>
+          </div>
+        </div>
+      </div>
+      <ul class="sidebar-menu">
+        <li class="menu-item">
+          <a href="admin-dashboard.html" class="active">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="manage-users.html"><i class="fas fa-users"></i><span>Manage Users</span></a>
+        </li>
+        <li class="menu-item">
+          <a href="manage-subjects.html"><i class="fas fa-book"></i><span>Manage Subjects</span></a>
+        </li>
+        <li class="menu-item">
+          <a href="manage-exams.html"><i class="fas fa-file-alt"></i><span>Manage Exams</span></a>
+        </li>
+        <li class="menu-item">
+          <a href="reports.html"><i class="fas fa-chart-bar"></i><span>Reports</span></a>
+        </li>
+        <li class="menu-item">
+          <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="content-header">
+        <h1>Admin Dashboard</h1>
+        <div class="user-actions">
+          <div class="notification-icon">
+            <i class="fas fa-bell"></i>
+            <span class="notification-badge" id="notificationCount">0</span>
+          </div>
+          <button class="btn-secondary" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="dashboard-cards">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Total Users</div>
+            <div class="card-icon"><i class="fas fa-users"></i></div>
+          </div>
+          <div class="card-value" id="totalUsers">0</div>
+          <div class="card-description">
+            <span id="studentCount">0 Students</span>, 
+            <span id="examinerCount">0 Examiners</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Total Exams</div>
+            <div class="card-icon"><i class="fas fa-file-alt"></i></div>
+          </div>
+          <div class="card-value" id="totalExams">0</div>
+          <div class="card-description" id="activeExams">0 Active</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Total Subjects</div>
+            <div class="card-icon"><i class="fas fa-book"></i></div>
+          </div>
+          <div class="card-value" id="totalSubjects">0</div>
+          <div class="card-description">Available subjects</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Exam Results</div>
+            <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+          </div>
+          <div class="card-value" id="totalResults">0</div>
+          <div class="card-description">Completed attempts</div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="quick-actions">
+        <h2>Quick Actions</h2>
+        <div class="action-buttons">
+          <button class="btn-primary" onclick="showAddUserModal()">
+            <i class="fas fa-user-plus"></i> Add New User
+          </button>
+          <button class="btn-primary" onclick="showAddSubjectModal()">
+            <i class="fas fa-book-medical"></i> Add New Subject
+          </button>
+          <button class="btn-primary" onclick="viewAllExams()">
+            <i class="fas fa-eye"></i> View All Exams
+          </button>
+          <button class="btn-primary" onclick="generateReport()">
+            <i class="fas fa-download"></i> Generate Report
+          </button>
+        </div>
+      </div>
+
+      <!-- Recent Activity Section -->
+      <div class="activity-section">
+        <div class="table-container">
+          <div class="table-header">
+            <h2>Recent Users</h2>
+            <div class="table-actions">
+              <button class="btn-success" onclick="showAddUserModal()">
+                <i class="fas fa-plus"></i> Add User
+              </button>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Join Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="recentUsersTable">
+              <!-- Users will be populated by JavaScript -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-container">
+          <div class="table-header">
+            <h2>Recent Exams</h2>
+            <div class="table-actions">
+              <button class="btn-info" onclick="window.location.href='manage-exams.html'">
+                <i class="fas fa-list"></i> View All
+              </button>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Exam Title</th>
+                <th>Subject</th>
+                <th>Examiner</th>
+                <th>Questions</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="recentExamsTable">
+              <!-- Exams will be populated by JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add User Modal -->
+  <div id="addUserModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Add New User</h3>
+        <span class="close" onclick="closeModal('addUserModal')">&times;</span>
+      </div>
+      <div class="modal-body">
+        <form id="addUserForm">
+          <div class="form-group">
+            <label for="newUserName">Full Name:</label>
+            <input type="text" id="newUserName" required>
+          </div>
+          <div class="form-group">
+            <label for="newUserEmail">Email:</label>
+            <input type="email" id="newUserEmail" required>
+          </div>
+          <div class="form-group">
+            <label for="newUserPassword">Password:</label>
+            <input type="password" id="newUserPassword" required minlength="6">
+          </div>
+          <div class="form-group">
+            <label for="newUserType">Role:</label>
+            <select id="newUserType" required>
+              <option value="">Select Role</option>
+              <option value="student">Student</option>
+              <option value="examiner">Examiner</option>
+              <option value="admin">Administrator</option>
+            </select>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn-secondary" onclick="closeModal('addUserModal')">Cancel</button>
+            <button type="submit" class="btn-primary">Add User</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Subject Modal -->
+  <div id="addSubjectModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Add New Subject</h3>
+        <span class="close" onclick="closeModal('addSubjectModal')">&times;</span>
+      </div>
+      <div class="modal-body">
+        <form id="addSubjectForm">
+          <div class="form-group">
+            <label for="newSubjectName">Subject Name:</label>
+            <input type="text" id="newSubjectName" required>
+          </div>
+          <div class="form-group">
+            <label for="newSubjectDescription">Description:</label>
+            <textarea id="newSubjectDescription" rows="3"></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn-secondary" onclick="closeModal('addSubjectModal')">Cancel</button>
+            <button type="submit" class="btn-primary">Add Subject</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Initialize dashboard when DOM loads
+    document.addEventListener("DOMContentLoaded", () => {
+      initializeAdminDashboard();
+    });
+
+    function initializeAdminDashboard() {
+      const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+      
+      // Security check
+      if (!currentUser || currentUser.type !== 'admin') {
+        window.location.href = '../index.html';
+        return;
+      }
+      
+      // Load current admin info
+      loadAdminInfo();
+      
+      // Load all dashboard data
+      loadDashboardData();
+      
+      // Setup event listeners for modals
+      setupModalEvents();
+    }
+
+    function loadAdminInfo() {
+      const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+      if (currentUser) {
+        document.getElementById('adminName').textContent = currentUser.name;
+        document.getElementById('adminAvatar').textContent = 
+          currentUser.name.split(' ').map(n => n[0]).join('').toUpperCase();
+      }
+    }
+
+    function loadDashboardData() {
+      const users = JSON.parse(localStorage.getItem("users")) || [];
+      const exams = JSON.parse(localStorage.getItem("exams")) || [];
+      const subjects = JSON.parse(localStorage.getItem("subjects")) || [];
+      const results = JSON.parse(localStorage.getItem("results")) || [];
+
+      // Update stat cards with detailed information
+      updateStatCards(users, exams, subjects, results);
+      
+      // Populate recent users table
+      populateRecentUsers(users);
+      
+      // Populate recent exams table
+      populateRecentExams(exams);
+      
+      // Update notification count
+      updateNotifications(results);
+    }
+
+    function updateStatCards(users, exams, subjects, results) {
+      // Total Users with breakdown
+      const students = users.filter(u => u.type === 'student').length;
+      const examiners = users.filter(u => u.type === 'examiner').length;
+      const admins = users.filter(u => u.type === 'admin').length;
+      
+      document.getElementById("totalUsers").textContent = users.length;
+      document.getElementById("studentCount").textContent = `${students} Students`;
+      document.getElementById("examinerCount").textContent = `${examiners} Examiners`;
+
+      // Total Exams
+      document.getElementById("totalExams").textContent = exams.length;
+      document.getElementById("activeExams").textContent = `${exams.length} Active`;
+
+      // Total Subjects
+      document.getElementById("totalSubjects").textContent = subjects.length;
+
+      // Total Results
+      document.getElementById("totalResults").textContent = results.length;
+    }
+
+    function populateRecentUsers(users) {
+      const recentUsersTable = document.getElementById("recentUsersTable");
+      
+      if (users.length === 0) {
+        recentUsersTable.innerHTML = `
+          <tr>
+            <td colspan="6" class="text-center">
+              <div class="empty-state">
+                <i class="fas fa-users"></i>
+                <p>No users found</p>
+                <small>Add your first user to get started</small>
+              </div>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+      
+      const recentUsers = users.slice(-5).reverse();
+      
+      recentUsersTable.innerHTML = recentUsers.map(user => `
+        <tr>
+          <td>${user.id}</td>
+          <td>${user.name}</td>
+          <td>${user.email}</td>
+          <td><span class="role-badge role-${user.type}">${user.type}</span></td>
+          <td>${new Date().toLocaleDateString()}</td>
+          <td>
+            <button class="btn-danger btn-sm" onclick="deleteUser(${user.id})">
+              <i class="fas fa-trash"></i> Delete
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function populateRecentExams(exams) {
+      const recentExamsTable = document.getElementById("recentExamsTable");
+      
+      if (exams.length === 0) {
+        recentExamsTable.innerHTML = `
+          <tr>
+            <td colspan="5" class="text-center">
+              <div class="empty-state">
+                <i class="fas fa-file-alt"></i>
+                <p>No exams found</p>
+                <small>Examiners will create exams that appear here</small>
+              </div>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+      
+      const recentExams = exams.slice(-5).reverse();
+      
+      recentExamsTable.innerHTML = recentExams.map(exam => `
+        <tr>
+          <td>${exam.title}</td>
+          <td>${exam.subjectName || 'General'}</td>
+          <td>${exam.examinerName || 'Unknown'}</td>
+          <td>${exam.questions ? exam.questions.length : 0}</td>
+          <td><span class="status-badge status-active">Active</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function updateNotifications(results) {
+      // Simple notification logic - can be enhanced
+      const newResults = results.filter(r => {
+        const resultDate = new Date(r.date);
+        const today = new Date();
+        return resultDate.toDateString() === today.toDateString();
+      });
+      
+      document.getElementById('notificationCount').textContent = newResults.length;
+    }
+
+    function setupModalEvents() {
+      // Add User Form
+      document.getElementById('addUserForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        addNewUser();
+      });
+
+      // Add Subject Form
+      document.getElementById('addSubjectForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        addNewSubject();
+      });
+    }
+
+    function showAddUserModal() {
+      document.getElementById('addUserModal').style.display = 'block';
+    }
+
+    function showAddSubjectModal() {
+      document.getElementById('addSubjectModal').style.display = 'block';
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).style.display = 'none';
+    }
+
+    function addNewUser() {
+      const name = document.getElementById('newUserName').value;
+      const email = document.getElementById('newUserEmail').value;
+      const password = document.getElementById('newUserPassword').value;
+      const type = document.getElementById('newUserType').value;
+
+      const users = JSON.parse(localStorage.getItem("users")) || [];
+      
+      // Check if user already exists
+      if (users.find(user => user.email === email)) {
+        showNotification('User with this email already exists!', 'error');
+        return;
+      }
+
+      // Create new user
+      const newUser = {
+        id: users.length > 0 ? Math.max(...users.map(u => u.id)) + 1 : 1,
+        name,
+        email,
+        password,
+        type
+      };
+
+      users.push(newUser);
+      localStorage.setItem("users", JSON.stringify(users));
+
+      // Close modal and refresh
+      closeModal('addUserModal');
+      document.getElementById('addUserForm').reset();
+      showNotification("User added successfully!");
+      loadDashboardData();
+    }
+
+    function addNewSubject() {
+      const name = document.getElementById('newSubjectName').value;
+      const description = document.getElementById('newSubjectDescription').value;
+
+      const subjects = JSON.parse(localStorage.getItem("subjects")) || [];
+      
+      // Check if subject already exists
+      if (subjects.find(subject => subject.name.toLowerCase() === name.toLowerCase())) {
+        showNotification('Subject with this name already exists!', 'error');
+        return;
+      }
+
+      // Create new subject
+      const newSubject = {
+        id: subjects.length > 0 ? Math.max(...subjects.map(s => s.id)) + 1 : 1,
+        name,
+        description
+      };
+
+      subjects.push(newSubject);
+      localStorage.setItem("subjects", JSON.stringify(subjects));
+
+      // Close modal and refresh
+      closeModal('addSubjectModal');
+      document.getElementById('addSubjectForm').reset();
+      showNotification("Subject added successfully!");
+      loadDashboardData();
+    }
+
+    function deleteUser(userId) {
+      const users = JSON.parse(localStorage.getItem("users")) || [];
+      const user = users.find(u => u.id === userId);
+      
+      if (!user) return;
+      
+      if (confirm(`Are you sure you want to delete user: ${user.name} (${user.email})?`)) {
+        const updatedUsers = users.filter(u => u.id !== userId);
+        localStorage.setItem("users", JSON.stringify(updatedUsers));
+        showNotification('User deleted successfully!');
+        loadDashboardData();
+      }
+    }
+
+    function viewAllExams() {
+      window.location.href = 'manage-exams.html';
+    }
+
+    function generateReport() {
+      showNotification('Generating system report...');
+      
+      // Simulate report generation
+      setTimeout(() => {
+        const users = JSON.parse(localStorage.getItem("users")) || [];
+        const exams = JSON.parse(localStorage.getItem("exams")) || [];
+        const subjects = JSON.parse(localStorage.getItem("subjects")) || [];
+        const results = JSON.parse(localStorage.getItem("results")) || [];
+        
+        // Create a simple text report
+        const reportData = `
+Online Examination System - Admin Report
+Generated on: ${new Date().toLocaleDateString()}
+
+SYSTEM OVERVIEW:
+- Total Users: ${users.length}
+- Total Exams: ${exams.length}
+- Total Subjects: ${subjects.length}
+- Total Results: ${results.length}
+
+USER BREAKDOWN:
+- Students: ${users.filter(u => u.type === 'student').length}
+- Examiners: ${users.filter(u => u.type === 'examiner').length}
+- Administrators: ${users.filter(u => u.type === 'admin').length}
+
+RECENT ACTIVITY:
+- Last 5 users registered
+- Last 5 exams created
+- Today's results: ${results.filter(r => new Date(r.date).toDateString() === new Date().toDateString()).length}
+
+--- End of Report ---
+        `;
+        
+        // Create download link
+        const blob = new Blob([reportData], { type: 'text/plain' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `admin-report-${new Date().toISOString().split('T')[0]}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        
+        showNotification('Report downloaded successfully!');
+      }, 1500);
+    }
+
+    function showNotification(message, type = 'success') {
+      // Create notification element
+      const notification = document.createElement('div');
+      notification.className = `notification ${type}`;
+      notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 15px 20px;
+        background: ${type === 'success' ? '#d4edda' : '#f8d7da'};
+        color: ${type === 'success' ? '#155724' : '#721c24'};
+        border: 1px solid ${type === 'success' ? '#c3e6cb' : '#f5c6cb'};
+        border-radius: 5px;
+        z-index: 1000;
+        max-width: 300px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      `;
+      notification.innerHTML = `
+        <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+        <span>${message}</span>
+      `;
+      
+      document.body.appendChild(notification);
+      
+      // Auto remove after 3 seconds
+      setTimeout(() => {
+        if (notification.parentNode) {
+          notification.parentNode.removeChild(notification);
+        }
+      }, 3000);
+    }
+
+    function logout() {
+      if (confirm('Are you sure you want to logout?')) {
+        sessionStorage.removeItem('currentUser');
+        window.location.href = '../index.html';
+      }
+    }
+
+    // Close modals when clicking outside
+    window.addEventListener('click', (e) => {
+      if (e.target.classList.contains('modal')) {
+        e.target.style.display = 'none';
+      }
+    });
+
+    // Make functions globally available
+    window.showAddUserModal = showAddUserModal;
+    window.showAddSubjectModal = showAddSubjectModal;
+    window.closeModal = closeModal;
+    window.deleteUser = deleteUser;
+    window.viewAllExams = viewAllExams;
+    window.generateReport = generateReport;
+    window.logout = logout;
+  </script>
+
+  <style>
+    .quick-actions {
+      background: var(--card-bg);
+      padding: 25px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      border: 1px solid rgba(52, 211, 153, 0.1);
+    }
+
+    .action-buttons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .activity-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .role-badge {
+      padding: 4px 12px;
+      border-radius: 15px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: capitalize;
+    }
+
+    .role-admin { background: rgba(220, 53, 69, 0.2); color: #dc3545; border: 1px solid rgba(220, 53, 69, 0.3); }
+    .role-student { background: rgba(52, 211, 153, 0.2); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.3); }
+    .role-examiner { background: rgba(13, 110, 253, 0.2); color: #0d6efd; border: 1px solid rgba(13, 110, 253, 0.3); }
+
+    .status-badge {
+      padding: 4px 12px;
+      border-radius: 15px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .status-active { background: rgba(52, 211, 153, 0.2); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.3); }
+    .status-inactive { background: rgba(108, 117, 125, 0.2); color: #6c757d; border: 1px solid rgba(108, 117, 125, 0.3); }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-dark);
+    }
+
+    .empty-state i {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      color: rgba(52, 211, 153, 0.3);
+    }
+
+    .empty-state p {
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    .empty-state small {
+      font-size: 0.9rem;
+      color: var(--text-dark);
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .activity-section {
+        grid-template-columns: 1fr;
+      }
+      
+      .action-buttons {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</body>
+</html>

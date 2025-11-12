@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Exam - Online Examination System</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-graduation-cap"></i> Exam System</h2>
+                <div class="user-info">
+                    <div class="user-avatar" id="examinerAvatar">MO</div>
+                    <div>
+                        <div class="user-name" id="examinerName">Mofolo Examiner</div>
+                        <div class="user-role">Examiner</div>
+                    </div>
+                </div>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="menu-item">
+                    <a href="examiner-dashboard.html">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="create-exam.html" class="active">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Create Exam</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="manage-questions.html">
+                        <i class="fas fa-question-circle"></i>
+                        <span>Manage Questions</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="view-submissions.html">
+                        <i class="fas fa-tasks"></i>
+                        <span>View Submissions</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-header">
+                <h1 id="pageTitle">Create New Exam</h1>
+                <div class="user-actions">
+                    <button class="btn-secondary" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- Exam Creation Wizard -->
+            <div class="creation-wizard">
+                <div class="wizard-steps">
+                    <div class="wizard-step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Basic Info</div>
+                    </div>
+                    <div class="wizard-step" data-step="2">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Questions</div>
+                    </div>
+                    <div class="wizard-step" data-step="3">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Settings</div>
+                    </div>
+                    <div class="wizard-step" data-step="4">
+                        <div class="step-number">4</div>
+                        <div class="step-label">Review</div>
+                    </div>
+                </div>
+
+                <!-- Step 1: Basic Information -->
+                <div id="step1" class="wizard-step-content active">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Exam Basic Information</h2>
+                        </div>
+                        <div class="card-body">
+                            <form id="basicInfoForm">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="examTitle">Exam Title *</label>
+                                        <input type="text" id="examTitle" required placeholder="Enter exam title">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="examSubject">Subject *</label>
+                                        <select id="examSubject" required>
+                                            <option value="">Select Subject</option>
+                                            <!-- Subjects will be populated dynamically -->
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="examDescription">Description</label>
+                                        <textarea id="examDescription" rows="3" placeholder="Enter exam description (optional)"></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="examDuration">Duration (minutes) *</label>
+                                        <input type="number" id="examDuration" min="5" max="180" value="60" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="examPassingMarks">Passing Marks (%) *</label>
+                                        <input type="number" id="examPassingMarks" min="0" max="100" value="50" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="button" class="btn-primary" onclick="nextStep(2)">
+                                        Next: Add Questions <i class="fas fa-arrow-right"></i>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Questions -->
+                <div id="step2" class="wizard-step-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Add Questions to Exam</h2>
+                            <div class="table-actions">
+                                <button type="button" class="btn-success" onclick="showAddQuestionModal()">
+                                    <i class="fas fa-plus"></i> Add New Question
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="questions-summary">
+                                <div class="summary-item">
+                                    <span class="summary-label">Total Questions:</span>
+                                    <span class="summary-value" id="totalQuestionsCount">0</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="summary-label">Total Marks:</span>
+                                    <span class="summary-value" id="totalMarksCount">0</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="summary-label">Average Difficulty:</span>
+                                    <span class="summary-value" id="averageDifficulty">-</span>
+                                </div>
+                            </div>
+
+                            <div class="questions-list" id="questionsList">
+                                <div class="no-questions" id="noQuestionsMessage">
+                                    <i class="fas fa-question-circle"></i>
+                                    <h3>No Questions Added Yet</h3>
+                                    <p>Start by adding questions to your exam</p>
+                                    <button class="btn-primary" onclick="showAddQuestionModal()">
+                                        <i class="fas fa-plus"></i> Add First Question
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn-secondary" onclick="previousStep(1)">
+                                    <i class="fas fa-arrow-left"></i> Previous
+                                </button>
+                                <button type="button" class="btn-primary" onclick="nextStep(3)">
+                                    Next: Exam Settings <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Settings -->
+                <div id="step3" class="wizard-step-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Exam Settings & Configuration</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="settings-grid">
+                                <div class="setting-group">
+                                    <h3>Security & Controls</h3>
+                                    <div class="form-group">
+                                        <label>
+                                            <input type="checkbox" id="shuffleQuestions"> Shuffle questions
+                                        </label>
+                                        <small>Questions will appear in random order</small>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>
+                                            <input type="checkbox" id="shuffleOptions"> Shuffle options
+                                        </label>
+                                        <small>Multiple choice options will be randomized</small>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>
+                                            <input type="checkbox" id="showResults" checked> Show results immediately
+                                        </label>
+                                        <small>Students see results after submission</small>
+                                    </div>
+                                </div>
+
+                                <div class="setting-group">
+                                    <h3>Access & Restrictions</h3>
+                                    <div class="form-group">
+                                        <label for="maxAttempts">Maximum Attempts</label>
+                                        <input type="number" id="maxAttempts" min="1" max="10" value="1">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>
+                                            <input type="checkbox" id="allowRetake"> Allow retake
+                                        </label>
+                                        <small>Students can attempt the exam multiple times</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn-secondary" onclick="previousStep(2)">
+                                    <i class="fas fa-arrow-left"></i> Previous
+                                </button>
+                                <button type="button" class="btn-primary" onclick="nextStep(4)">
+                                    Next: Review & Create <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Review -->
+                <div id="step4" class="wizard-step-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Review Exam Details</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="review-section">
+                                <h3>Basic Information</h3>
+                                <div class="review-grid">
+                                    <div class="review-item">
+                                        <span class="review-label">Exam Title:</span>
+                                        <span class="review-value" id="reviewTitle">-</span>
+                                    </div>
+                                    <div class="review-item">
+                                        <span class="review-label">Subject:</span>
+                                        <span class="review-value" id="reviewSubject">-</span>
+                                    </div>
+                                    <div class="review-item">
+                                        <span class="review-label">Duration:</span>
+                                        <span class="review-value" id="reviewDuration">-</span>
+                                    </div>
+                                    <div class="review-item">
+                                        <span class="review-label">Passing Marks:</span>
+                                        <span class="review-value" id="reviewPassingMarks">-</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="review-section">
+                                <h3>Questions Summary</h3>
+                                <div class="review-grid">
+                                    <div class="review-item">
+                                        <span class="review-label">Total Questions:</span>
+                                        <span class="review-value" id="reviewQuestionsCount">0</span>
+                                    </div>
+                                    <div class="review-item">
+                                        <span class="review-label">Total Marks:</span>
+                                        <span class="review-value" id="reviewQuestionsMarks">0</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="review-section">
+                                <h3>Settings Summary</h3>
+                                <div class="review-grid">
+                                    <div class="review-item">
+                                        <span class="review-label">Shuffle Questions:</span>
+                                        <span class="review-value" id="reviewShuffleQuestions">No</span>
+                                    </div>
+                                    <div class="review-item">
+                                        <span class="review-label">Show Results:</span>
+                                        <span class="review-value" id="reviewShowResults">No</span>
+                                    </div>
+                                    <div class="review-item">
+                                        <span class="review-label">Max Attempts:</span>
+                                        <span class="review-value" id="reviewMaxAttempts">1</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn-secondary" onclick="previousStep(3)">
+                                    <i class="fas fa-arrow-left"></i> Previous
+                                </button>
+                                <button type="button" class="btn-success" onclick="createExam()">
+                                    <i class="fas fa-check"></i> Create Exam
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Question Modal -->
+    <div id="addQuestionModal" class="modal">
+        <div class="modal-content" style="max-width: 700px;">
+            <div class="modal-header">
+                <h3>Add Question to Exam</h3>
+                <span class="close" onclick="closeAddQuestionModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="addQuestionForm">
+                    <div class="form-group">
+                        <label for="questionText">Question Text *</label>
+                        <textarea id="questionText" rows="3" required placeholder="Enter the question..."></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="questionType">Question Type *</label>
+                            <select id="questionType" required onchange="toggleQuestionOptions()">
+                                <option value="multiple_choice">Multiple Choice</option>
+                                <option value="true_false">True/False</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="questionDifficulty">Difficulty *</label>
+                            <select id="questionDifficulty" required>
+                                <option value="easy">Easy</option>
+                                <option value="medium">Medium</option>
+                                <option value="hard">Hard</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="questionMarks">Marks *</label>
+                            <input type="number" id="questionMarks" min="1" max="20" value="5" required>
+                        </div>
+                    </div>
+
+                    <!-- Multiple Choice Options -->
+                    <div id="multipleChoiceOptions" class="question-options">
+                        <h4>Options *</h4>
+                        <div class="options-container">
+                            <div class="option-row">
+                                <input type="radio" name="correctOption" value="0" required>
+                                <input type="text" class="option-input" placeholder="Option A" required>
+                                <button type="button" class="btn-danger btn-sm" onclick="removeOption(this)">×</button>
+                            </div>
+                            <div class="option-row">
+                                <input type="radio" name="correctOption" value="1" required>
+                                <input type="text" class="option-input" placeholder="Option B" required>
+                                <button type="button" class="btn-danger btn-sm" onclick="removeOption(this)">×</button>
+                            </div>
+                            <div class="option-row">
+                                <input type="radio" name="correctOption" value="2" required>
+                                <input type="text" class="option-input" placeholder="Option C" required>
+                                <button type="button" class="btn-danger btn-sm" onclick="removeOption(this)">×</button>
+                            </div>
+                            <div class="option-row">
+                                <input type="radio" name="correctOption" value="3" required>
+                                <input type="text" class="option-input" placeholder="Option D" required>
+                                <button type="button" class="btn-danger btn-sm" onclick="removeOption(this)">×</button>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-outline btn-sm" onclick="addOption()">
+                            <i class="fas fa-plus"></i> Add Option
+                        </button>
+                    </div>
+
+                    <!-- True/False Options -->
+                    <div id="trueFalseOptions" class="question-options" style="display: none;">
+                        <h4>Correct Answer *</h4>
+                        <div class="form-row">
+                            <label class="radio-label">
+                                <input type="radio" name="trueFalseAnswer" value="true" required> True
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="trueFalseAnswer" value="false" required> False
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="questionExplanation">Explanation (Optional)</label>
+                        <textarea id="questionExplanation" rows="2" placeholder="Add explanation for the correct answer..."></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="closeAddQuestionModal()">Cancel</button>
+                        <button type="submit" class="btn-primary">Add Question</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Link to global JS -->
+    <script src="../script.js"></script>
+
+    <!-- Create Exam Logic -->
+    <script>
+        // Global variables
+        let currentStep = 1;
+        let examQuestions = [];
+        let examData = {};
+        let isEditMode = false;
+        let editExamId = null;
+
+        // Initialize when DOM loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeCreateExam();
+        });
+
+        function initializeCreateExam() {
+            // Initialize localStorage first
+            if (typeof initializeLocalStorage === 'function') {
+                initializeLocalStorage();
+            }
+            
+            const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+            
+            // Security check
+            if (!currentUser || currentUser.type !== 'examiner') {
+                window.location.href = '../index.html';
+                return;
+            }
+
+            // Load examiner info
+            document.getElementById('examinerName').textContent = currentUser.name;
+            document.getElementById('examinerAvatar').textContent = 
+                currentUser.name.split(' ').map(n => n[0]).join('').toUpperCase();
+
+            // Check if we're in edit mode
+            const editExamId = sessionStorage.getItem('editExam');
+            if (editExamId) {
+                isEditMode = true;
+                loadExamForEditing(editExamId);
+                document.getElementById('pageTitle').textContent = 'Edit Exam';
+            }
+
+            // Load subjects dropdown
+            loadSubjects();
+
+            // Setup form event listeners
+            document.getElementById('addQuestionForm').addEventListener('submit', handleAddQuestion);
+        }
+
+        function loadSubjects() {
+            const subjects = JSON.parse(localStorage.getItem('subjects')) || [];
+            const subjectSelect = document.getElementById('examSubject');
+            
+            subjectSelect.innerHTML = '<option value="">Select Subject</option>' +
+                subjects.map(subject => 
+                    `<option value="${subject.id}">${subject.name}</option>`
+                ).join('');
+        }
+
+        function loadExamForEditing(examId) {
+            const exams = JSON.parse(localStorage.getItem('exams')) || [];
+            const exam = exams.find(e => e.id === parseInt(examId));
+            
+            if (exam) {
+                // Populate basic info
+                document.getElementById('examTitle').value = exam.title;
+                document.getElementById('examSubject').value = exam.subjectId || '';
+                document.getElementById('examDescription').value = exam.description || '';
+                document.getElementById('examDuration').value = exam.duration;
+                document.getElementById('examPassingMarks').value = exam.passingMarks;
+
+                // Load questions
+                examQuestions = exam.questions || [];
+                updateQuestionsSummary();
+                renderQuestionsList();
+
+                editExamId = exam.id;
+            }
+        }
+
+        function nextStep(step) {
+            if (currentStep === 1 && !validateStep1()) return;
+            if (currentStep === 2 && examQuestions.length === 0) {
+                showNotification('Please add at least one question to the exam', 'error');
+                return;
+            }
+
+            // Hide current step
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+            document.querySelector(`.wizard-step[data-step="${currentStep}"]`).classList.remove('active');
+            
+            // Show next step
+            currentStep = step;
+            document.getElementById(`step${currentStep}`).classList.add('active');
+            document.querySelector(`.wizard-step[data-step="${currentStep}"]`).classList.add('active');
+            
+            // Update review section if going to step 4
+            if (currentStep === 4) {
+                updateReviewSection();
+            }
+        }
+
+        function previousStep(step) {
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+            document.querySelector(`.wizard-step[data-step="${currentStep}"]`).classList.remove('active');
+            
+            currentStep = step;
+            document.getElementById(`step${currentStep}`).classList.add('active');
+            document.querySelector(`.wizard-step[data-step="${currentStep}"]`).classList.add('active');
+        }
+
+        function validateStep1() {
+            const title = document.getElementById('examTitle').value.trim();
+            const subject = document.getElementById('examSubject').value;
+            
+            if (!title) {
+                showNotification('Please enter an exam title', 'error');
+                return false;
+            }
+            if (!subject) {
+                showNotification('Please select a subject', 'error');
+                return false;
+            }
+            
+            // Get subject name
+            const subjectSelect = document.getElementById('examSubject');
+            const selectedOption = subjectSelect.options[subjectSelect.selectedIndex];
+            
+            // Save basic info
+            examData = {
+                title: title,
+                subjectId: subject,
+                subjectName: selectedOption.text,
+                description: document.getElementById('examDescription').value,
+                duration: parseInt(document.getElementById('examDuration').value),
+                passingMarks: parseInt(document.getElementById('examPassingMarks').value)
+            };
+            
+            return true;
+        }
+
+        function showAddQuestionModal() {
+            document.getElementById('addQuestionModal').style.display = 'block';
+        }
+
+        function closeAddQuestionModal() {
+            document.getElementById('addQuestionModal').style.display = 'none';
+            document.getElementById('addQuestionForm').reset();
+            toggleQuestionOptions();
+        }
+
+        function toggleQuestionOptions() {
+            const questionType = document.getElementById('questionType').value;
+            
+            document.getElementById('multipleChoiceOptions').style.display = 'none';
+            document.getElementById('trueFalseOptions').style.display = 'none';
+            
+            document.getElementById(questionType + 'Options').style.display = 'block';
+        }
+
+        function addOption() {
+            const optionsContainer = document.querySelector('.options-container');
+            const optionCount = optionsContainer.children.length;
+            
+            if (optionCount >= 6) {
+                showNotification('Maximum 6 options allowed', 'error');
+                return;
+            }
+            
+            const optionRow = document.createElement('div');
+            optionRow.className = 'option-row';
+            optionRow.innerHTML = `
+                <input type="radio" name="correctOption" value="${optionCount}">
+                <input type="text" class="option-input" placeholder="Option ${String.fromCharCode(65 + optionCount)}" required>
+                <button type="button" class="btn-danger btn-sm" onclick="removeOption(this)">×</button>
+            `;
+            optionsContainer.appendChild(optionRow);
+        }
+
+        function removeOption(button) {
+            const optionRow = button.parentElement;
+            if (document.querySelectorAll('.option-row').length > 2) {
+                optionRow.remove();
+                // Reindex the remaining options
+                document.querySelectorAll('.option-row').forEach((row, index) => {
+                    row.querySelector('input[type="radio"]').value = index;
+                });
+            } else {
+                showNotification('Minimum 2 options required', 'error');
+            }
+        }
+
+        function handleAddQuestion(e) {
+            e.preventDefault();
+
+            const questionText = document.getElementById('questionText').value.trim();
+            const questionType = document.getElementById('questionType').value;
+            const difficulty = document.getElementById('questionDifficulty').value;
+            const marks = parseInt(document.getElementById('questionMarks').value);
+            const explanation = document.getElementById('questionExplanation').value.trim();
+
+            if (!questionText) {
+                showNotification('Please enter question text', 'error');
+                return;
+            }
+
+            let correctAnswer;
+            let options = [];
+
+            switch(questionType) {
+                case 'multiple_choice':
+                    const optionInputs = document.querySelectorAll('.option-input');
+                    options = Array.from(optionInputs).map(input => input.value.trim());
+                    
+                    // Validate options
+                    if (options.some(opt => !opt)) {
+                        showNotification('Please fill all options', 'error');
+                        return;
+                    }
+                    if (new Set(options).size !== options.length) {
+                        showNotification('Options must be unique', 'error');
+                        return;
+                    }
+                    
+                    const selectedOption = document.querySelector('input[name="correctOption"]:checked');
+                    if (!selectedOption) {
+                        showNotification('Please select correct answer', 'error');
+                        return;
+                    }
+                    correctAnswer = parseInt(selectedOption.value);
+                    break;
+                    
+                case 'true_false':
+                    options = ['True', 'False'];
+                    const selectedTF = document.querySelector('input[name="trueFalseAnswer"]:checked');
+                    if (!selectedTF) {
+                        showNotification('Please select correct answer', 'error');
+                        return;
+                    }
+                    correctAnswer = selectedTF.value === 'true' ? 0 : 1;
+                    break;
+            }
+
+            // Create question object
+            const question = {
+                id: examQuestions.length + 1,
+                text: questionText,
+                type: questionType,
+                options: options,
+                correctAnswer: correctAnswer,
+                difficulty: difficulty,
+                marks: marks,
+                explanation: explanation
+            };
+
+            examQuestions.push(question);
+            updateQuestionsSummary();
+            renderQuestionsList();
+            closeAddQuestionModal();
+            
+            showNotification('Question added successfully!', 'success');
+        }
+
+        function updateQuestionsSummary() {
+            const totalQuestions = examQuestions.length;
+            const totalMarks = examQuestions.reduce((sum, q) => sum + q.marks, 0);
+            
+            // Calculate average difficulty
+            const difficultyScores = { 'easy': 1, 'medium': 2, 'hard': 3 };
+            const avgDifficultyScore = examQuestions.length > 0 ? 
+                examQuestions.reduce((sum, q) => sum + difficultyScores[q.difficulty], 0) / totalQuestions : 0;
+            
+            let averageDifficulty = '-';
+            if (totalQuestions > 0) {
+                if (avgDifficultyScore < 1.5) averageDifficulty = 'Easy';
+                else if (avgDifficultyScore < 2.5) averageDifficulty = 'Medium';
+                else averageDifficulty = 'Hard';
+            }
+
+            document.getElementById('totalQuestionsCount').textContent = totalQuestions;
+            document.getElementById('totalMarksCount').textContent = totalMarks;
+            document.getElementById('averageDifficulty').textContent = averageDifficulty;
+        }
+
+        function renderQuestionsList() {
+            const questionsList = document.getElementById('questionsList');
+            const noQuestionsMessage = document.getElementById('noQuestionsMessage');
+            
+            if (examQuestions.length === 0) {
+                noQuestionsMessage.style.display = 'block';
+                questionsList.innerHTML = '';
+                return;
+            }
+            
+            noQuestionsMessage.style.display = 'none';
+            questionsList.innerHTML = examQuestions.map((question, index) => `
+                <div class="question-item">
+                    <div class="question-header">
+                        <div class="question-text">Q${index + 1}: ${question.text}</div>
+                        <div class="question-meta">
+                            <span class="question-type">${question.type.replace('_', ' ').toUpperCase()}</span>
+                            <span class="question-difficulty ${question.difficulty}">${question.difficulty}</span>
+                            <span class="question-marks">${question.marks} marks</span>
+                        </div>
+                    </div>
+                    ${question.options && question.options.length > 0 ? `
+                        <div class="question-options-preview">
+                            ${question.options.map((option, optIndex) => `
+                                <div class="option-preview ${optIndex === question.correctAnswer ? 'correct' : ''}">
+                                    ${String.fromCharCode(65 + optIndex)}. ${option}
+                                    ${optIndex === question.correctAnswer ? ' <i class="fas fa-check"></i>' : ''}
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : ''}
+                    <div class="question-actions">
+                        <button class="btn-danger btn-sm" onclick="removeQuestion(${index})">
+                            <i class="fas fa-trash"></i> Remove
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function removeQuestion(index) {
+            examQuestions.splice(index, 1);
+            updateQuestionsSummary();
+            renderQuestionsList();
+            showNotification('Question removed', 'success');
+        }
+
+        function updateReviewSection() {
+            // Basic info
+            document.getElementById('reviewTitle').textContent = examData.title;
+            document.getElementById('reviewSubject').textContent = examData.subjectName;
+            document.getElementById('reviewDuration').textContent = examData.duration + ' minutes';
+            document.getElementById('reviewPassingMarks').textContent = examData.passingMarks + '%';
+            
+            // Questions summary
+            const totalQuestions = examQuestions.length;
+            const totalMarks = examQuestions.reduce((sum, q) => sum + q.marks, 0);
+            
+            document.getElementById('reviewQuestionsCount').textContent = totalQuestions;
+            document.getElementById('reviewQuestionsMarks').textContent = totalMarks;
+            
+            // Settings summary
+            document.getElementById('reviewShuffleQuestions').textContent = 
+                document.getElementById('shuffleQuestions').checked ? 'Yes' : 'No';
+            document.getElementById('reviewShowResults').textContent = 
+                document.getElementById('showResults').checked ? 'Yes' : 'No';
+            document.getElementById('reviewMaxAttempts').textContent = 
+                document.getElementById('maxAttempts').value;
+        }
+
+        function createExam() {
+            const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+            const exams = JSON.parse(localStorage.getItem('exams')) || [];
+            
+            // Get settings
+            const settings = {
+                shuffleQuestions: document.getElementById('shuffleQuestions').checked,
+                shuffleOptions: document.getElementById('shuffleOptions').checked,
+                showResults: document.getElementById('showResults').checked,
+                allowRetake: document.getElementById('allowRetake').checked,
+                maxAttempts: parseInt(document.getElementById('maxAttempts').value)
+            };
+            
+            // Create exam object
+            const newExam = {
+                id: isEditMode ? parseInt(editExamId) : (exams.length > 0 ? Math.max(...exams.map(e => e.id)) + 1 : 1),
+                title: examData.title,
+                subjectId: examData.subjectId,
+                subjectName: examData.subjectName,
+                description: examData.description,
+                examinerId: currentUser.id,
+                examinerName: currentUser.name,
+                duration: examData.duration,
+                passingMarks: examData.passingMarks,
+                questions: examQuestions,
+                totalQuestions: examQuestions.length,
+                totalMarks: examQuestions.reduce((sum, q) => sum + q.marks, 0),
+                status: 'active',
+                settings: settings,
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString()
+            };
+            
+            if (isEditMode) {
+                // Update existing exam
+                const examIndex = exams.findIndex(e => e.id === parseInt(editExamId));
+                if (examIndex !== -1) {
+                    exams[examIndex] = newExam;
+                    showNotification('Exam updated successfully!', 'success');
+                }
+            } else {
+                // Add new exam
+                exams.push(newExam);
+                showNotification('Exam created successfully!', 'success');
+            }
+            
+            localStorage.setItem('exams', JSON.stringify(exams));
+            
+            // Clear edit mode
+            sessionStorage.removeItem('editExam');
+            
+            // Redirect to dashboard
+            setTimeout(() => {
+                window.location.href = 'examiner-dashboard.html';
+            }, 1500);
+        }
+    </script>
+</body>
+</html>

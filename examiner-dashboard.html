@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examiner Dashboard - Online Examination System</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="examiner.css"> <!-- Add this line -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-graduation-cap"></i> Exam System</h2>
+                <div class="user-info">
+                    <div class="user-avatar" id="examinerAvatar">MO</div>
+                    <div>
+                        <div class="user-name" id="examinerName">Mofolo Examiner</div>
+                        <div class="user-role">Examiner</div>
+                    </div>
+                </div>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="menu-item">
+                    <a href="examiner-dashboard.html" class="active">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="create-exam.html">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Create Exam</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="manage-questions.html">
+                        <i class="fas fa-question-circle"></i>
+                        <span>Manage Questions</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="exam-schedule.html">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Exam Schedule</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="view-submissions.html">
+                        <i class="fas fa-tasks"></i>
+                        <span>View Submissions</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-header">
+                <h1>Examiner Dashboard</h1>
+                <div class="user-actions">
+                    <div class="notification-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge" id="notificationCount">0</span>
+                    </div>
+                    <button class="btn-secondary" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="dashboard-cards">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">My Exams</div>
+                        <div class="card-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="myExamsCount">0</div>
+                    <div class="card-description">Created by me</div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Active Exams</div>
+                        <div class="card-icon">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="activeExamsCount">0</div>
+                    <div class="card-description">Currently available</div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Total Questions</div>
+                        <div class="card-icon">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="totalQuestionsCount">0</div>
+                    <div class="card-description">In my exams</div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Submissions</div>
+                        <div class="card-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="totalSubmissions">0</div>
+                    <div class="card-description">Completed attempts</div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <h2>Quick Actions</h2>
+                <div class="action-buttons">
+                    <button class="btn-primary" onclick="createNewExam()">
+                        <i class="fas fa-plus-circle"></i> Create New Exam
+                    </button>
+                    <button class="btn-secondary" onclick="manageQuestions()">
+                        <i class="fas fa-question-circle"></i> Manage Questions
+                    </button>
+                    <button class="btn-info" onclick="viewAllSubmissions()">
+                        <i class="fas fa-tasks"></i> View Submissions
+                    </button>
+                    <button class="btn-success" onclick="generateReports()">
+                        <i class="fas fa-chart-bar"></i> Generate Reports
+                    </button>
+                </div>
+            </div>
+
+            <!-- Recent Exams Section -->
+            <div class="table-container">
+                <div class="table-header">
+                    <h2>My Recent Exams</h2>
+                    <div class="table-actions">
+                        <button class="btn-success" onclick="createNewExam()">
+                            <i class="fas fa-plus"></i> Create Exam
+                        </button>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Exam Title</th>
+                            <th>Subject</th>
+                            <th>Duration</th>
+                            <th>Questions</th>
+                            <th>Submissions</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentExamsTable">
+                        <!-- Exams will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Recent Submissions Section -->
+            <div class="table-container">
+                <div class="table-header">
+                    <h2>Recent Submissions</h2>
+                    <div class="table-actions">
+                        <button class="btn-info" onclick="viewAllSubmissions()">
+                            <i class="fas fa-list"></i> View All
+                        </button>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Exam</th>
+                            <th>Score</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentSubmissionsTable">
+                        <!-- Submissions will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Link to global JS -->
+    <script src="../script.js"></script>
+
+    <!-- Examiner Dashboard Logic -->
+    <script>
+        // Initialize dashboard when DOM loads
+        document.addEventListener("DOMContentLoaded", () => {
+            initializeExaminerDashboard();
+        });
+
+        function initializeExaminerDashboard() {
+            // Load current examiner info
+            loadExaminerInfo();
+            
+            // Load all dashboard data
+            loadExaminerDashboardData();
+            
+            // Setup event listeners
+            setupExaminerEventListeners();
+        }
+
+        function loadExaminerInfo() {
+            const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+            if (currentUser) {
+                document.getElementById('examinerName').textContent = currentUser.name;
+                document.getElementById('examinerAvatar').textContent = 
+                    currentUser.name.split(' ').map(n => n[0]).join('').toUpperCase();
+            }
+        }
+
+        function loadExaminerDashboardData() {
+            const exams = JSON.parse(localStorage.getItem("exams")) || [];
+            const results = JSON.parse(localStorage.getItem("results")) || [];
+            const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+            
+            // Filter exams created by this examiner
+            const myExams = exams.filter(exam => exam.examinerId === currentUser.id);
+
+            // Update statistics
+            updateExaminerStatistics(myExams, results);
+            
+            // Populate recent exams table
+            populateRecentExams(myExams, results);
+            
+            // Populate recent submissions table
+            populateRecentSubmissions(results, myExams);
+            
+            // Update notification count
+            updateExaminerNotifications(results, myExams);
+        }
+
+        function updateExaminerStatistics(myExams, results) {
+            // Calculate total questions across all exams
+            const totalQuestions = myExams.reduce((total, exam) => 
+                total + (exam.questions ? exam.questions.length : 0), 0);
+            
+            // Calculate submissions for my exams
+            const myExamIds = myExams.map(exam => exam.id);
+            const mySubmissions = results.filter(result => myExamIds.includes(result.examId));
+            
+            // Update DOM
+            document.getElementById("myExamsCount").textContent = myExams.length;
+            document.getElementById("activeExamsCount").textContent = myExams.length; // All are considered active for now
+            document.getElementById("totalQuestionsCount").textContent = totalQuestions;
+            document.getElementById("totalSubmissions").textContent = mySubmissions.length;
+        }
+
+        function populateRecentExams(myExams, results) {
+            const recentExamsTable = document.getElementById("recentExamsTable");
+            const recentExams = myExams.slice(-5).reverse();
+            
+            if (recentExams.length === 0) {
+                recentExamsTable.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="text-center">
+                            <div class="empty-state">
+                                <i class="fas fa-file-alt"></i>
+                                <p>No exams created yet</p>
+                                <small>Create your first exam to get started</small>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            recentExamsTable.innerHTML = recentExams.map(exam => {
+                const examSubmissions = results.filter(result => result.examId === exam.id);
+                const avgScore = examSubmissions.length > 0 ? 
+                    (examSubmissions.reduce((sum, r) => sum + parseFloat(r.percentage), 0) / examSubmissions.length).toFixed(1) : 0;
+                
+                return `
+                    <tr>
+                        <td>${exam.title}</td>
+                        <td>${exam.subjectName || 'General'}</td>
+                        <td>${exam.duration} mins</td>
+                        <td>${exam.questions ? exam.questions.length : 0}</td>
+                        <td>${examSubmissions.length}</td>
+                        <td>
+                            <span class="status-badge ${examSubmissions.length > 0 ? 'status-active' : 'status-inactive'}">
+                                ${examSubmissions.length > 0 ? 'Active' : 'No Submissions'}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="action-buttons-small">
+                                <button class="btn-info btn-sm" onclick="editExam(${exam.id})">
+                                    <i class="fas fa-edit"></i> Edit
+                                </button>
+                                <button class="btn-secondary btn-sm" onclick="viewExamResults(${exam.id})">
+                                    <i class="fas fa-chart-bar"></i> Results
+                                </button>
+                                <button class="btn-danger btn-sm" onclick="deleteExam(${exam.id})">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function populateRecentSubmissions(results, myExams) {
+            const recentSubmissionsTable = document.getElementById("recentSubmissionsTable");
+            const myExamIds = myExams.map(exam => exam.id);
+            const mySubmissions = results.filter(result => myExamIds.includes(result.examId));
+            const recentSubmissions = mySubmissions.slice(-5).reverse();
+            
+            if (recentSubmissions.length === 0) {
+                recentSubmissionsTable.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="text-center">
+                            <div class="empty-state">
+                                <i class="fas fa-tasks"></i>
+                                <p>No submissions yet</p>
+                                <small>Student submissions will appear here</small>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            recentSubmissionsTable.innerHTML = recentSubmissions.map(submission => {
+                const exam = myExams.find(e => e.id === submission.examId);
+                return `
+                    <tr>
+                        <td>${submission.studentName}</td>
+                        <td>${submission.examTitle}</td>
+                        <td>
+                            <div class="score-display">
+                                <span class="score-value">${submission.percentage}%</span>
+                                <small>${submission.score}/${submission.totalQuestions}</small>
+                            </div>
+                        </td>
+                        <td>${new Date(submission.date).toLocaleDateString()}</td>
+                        <td>
+                            <span class="status-badge ${submission.percentage >= 50 ? 'status-passed' : 'status-failed'}">
+                                ${submission.percentage >= 50 ? 'Passed' : 'Failed'}
+                            </span>
+                        </td>
+                        <td>
+                            <button class="btn-outline btn-sm" onclick="viewSubmissionDetails(${submission.id})">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function updateExaminerNotifications(results, myExams) {
+            const myExamIds = myExams.map(exam => exam.id);
+            const mySubmissions = results.filter(result => myExamIds.includes(result.examId));
+            
+            // Count recent submissions (last 24 hours)
+            const recentSubmissions = mySubmissions.filter(submission => {
+                const submissionDate = new Date(submission.date);
+                const yesterday = new Date(Date.now() - 24 * 60 * 60 * 1000);
+                return submissionDate > yesterday;
+            });
+            
+            document.getElementById('notificationCount').textContent = recentSubmissions.length;
+        }
+
+        function setupExaminerEventListeners() {
+            // Additional event listeners can be added here if needed
+        }
+
+        // Navigation Functions
+        function createNewExam() {
+            window.location.href = 'create-exam.html';
+        }
+
+        function manageQuestions() {
+            window.location.href = 'manage-questions.html';
+        }
+
+        function viewAllSubmissions() {
+            window.location.href = 'view-submissions.html';
+        }
+
+        function generateReports() {
+            alert('Report generation feature would be implemented here!');
+            // This would typically generate PDF/CSV reports of exam results
+        }
+
+        // Exam Management Functions
+        function editExam(examId) {
+            sessionStorage.setItem('editExam', examId);
+            window.location.href = 'create-exam.html';
+        }
+
+        function viewExamResults(examId) {
+            sessionStorage.setItem('viewExamResults', examId);
+            window.location.href = 'view-submissions.html';
+        }
+
+        function viewSubmissionDetails(submissionId) {
+            sessionStorage.setItem('viewSubmission', submissionId);
+            window.location.href = 'view-submissions.html';
+        }
+
+        // Refresh dashboard data periodically (every 30 seconds)
+        setInterval(() => {
+            loadExaminerDashboardData();
+        }, 30000);
+    </script>
+</body>
+</html>

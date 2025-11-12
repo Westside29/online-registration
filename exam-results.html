@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Results - Online Examination System</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-graduation-cap"></i> Exam System</h2>
+                <div class="user-info">
+                    <div class="user-avatar" id="studentAvatar">AS</div>
+                    <div>
+                        <div class="user-name" id="studentName">Alice Student</div>
+                        <div class="user-role">Student</div>
+                    </div>
+                </div>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="menu-item">
+                    <a href="student-dashboard.html">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="available-exams.html">
+                        <i class="fas fa-list-alt"></i>
+                        <span>Available Exams</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="exam-results.html" class="active">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Exam Results</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="profile.html">
+                        <i class="fas fa-user"></i>
+                        <span>Profile</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-header">
+                <h1>Exam Results</h1>
+                <div class="user-actions">
+                    <button class="btn-secondary" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="dashboard-cards">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Total Exams Taken</div>
+                        <div class="card-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="totalExamsTaken">0</div>
+                    <div class="card-description">All time</div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Average Score</div>
+                        <div class="card-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="averageScore">0%</div>
+                    <div class="card-description">Overall performance</div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Pass Rate</div>
+                        <div class="card-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="passRate">0%</div>
+                    <div class="card-description">Exams passed</div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Best Score</div>
+                        <div class="card-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="bestScore">0%</div>
+                    <div class="card-description">Highest achievement</div>
+                </div>
+            </div>
+
+            <!-- Latest Result -->
+            <div id="latestResultContainer" class="result-container" style="display: none;">
+                <div class="result-icon">
+                    <i class="fas fa-trophy" id="resultIcon"></i>
+                </div>
+                <h1>Exam Completed!</h1>
+                <div class="result-score" id="resultScore">85%</div>
+                <div class="result-message" id="resultMessage">Congratulations! You have passed the exam.</div>
+                
+                <div class="result-details">
+                    <div class="result-detail">
+                        <h3>Exam</h3>
+                        <p id="resultExamTitle">Web Design Fundamentals</p>
+                    </div>
+                    <div class="result-detail">
+                        <h3>Correct Answers</h3>
+                        <p id="correctAnswers">8/10</p>
+                    </div>
+                    <div class="result-detail">
+                        <h3>Time Taken</h3>
+                        <p id="timeTaken">45:30</p>
+                    </div>
+                    <div class="result-detail">
+                        <h3>Date</h3>
+                        <p id="examDate">Nov 5, 2023</p>
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <button class="btn-primary" onclick="viewDetailedResults()">
+                        <i class="fas fa-chart-bar"></i> View Detailed Results
+                    </button>
+                    <button class="btn-secondary" onclick="window.location.href='available-exams.html'">
+                        <i class="fas fa-list-alt"></i> Take Another Exam
+                    </button>
+                </div>
+            </div>
+
+            <!-- All Results Table -->
+            <div class="table-container">
+                <div class="table-header">
+                    <h2>All Exam Results</h2>
+                    <div class="table-actions">
+                        <button class="btn-secondary" onclick="refreshResults()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Exam</th>
+                            <th>Date</th>
+                            <th>Score</th>
+                            <th>Correct Answers</th>
+                            <th>Time Taken</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsTable">
+                        <!-- Results will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Performance Chart Section -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Performance Trend</h3>
+                </div>
+                <div class="card-body">
+                    <div class="performance-chart" id="performanceChart">
+                        <div class="chart-placeholder">
+                            <i class="fas fa-chart-line"></i>
+                            <p>Your performance chart will appear here</p>
+                            <small>Take more exams to see your progress</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Detailed Results Modal -->
+    <div id="detailedResultsModal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h3>Detailed Exam Results</h3>
+                <span class="close" onclick="closeDetailedModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="detailedResultsContent">
+                    <!-- Detailed results will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Link to global JS -->
+    <script src="../script.js"></script>
+
+    <!-- Exam Results Logic -->
+    <script>
+        let currentUser = null;
+        let userResults = [];
+        let latestResult = null;
+
+        // Initialize when DOM loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeResults();
+        });
+
+        function initializeResults() {
+            currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+            
+            // Security check
+            if (!currentUser || currentUser.type !== 'student') {
+                window.location.href = '../index.html';
+                return;
+            }
+
+            // Load student info
+            document.getElementById('studentName').textContent = currentUser.name;
+            document.getElementById('studentAvatar').textContent = 
+                currentUser.name.split(' ').map(n => n[0]).join('').toUpperCase();
+
+            loadResults();
+        }
+
+        function loadResults() {
+            const results = JSON.parse(localStorage.getItem('results')) || [];
+            const exams = JSON.parse(localStorage.getItem('exams')) || [];
+            
+            // Filter results for current student
+            userResults = results.filter(result => result.studentId === currentUser.id);
+            
+            // Get latest result from URL or most recent
+            const urlParams = new URLSearchParams(window.location.search);
+            const score = urlParams.get('score');
+            const examId = urlParams.get('examId');
+            
+            if (score && examId) {
+                // Show the result from URL parameters (just completed exam)
+                showLatestResult(score, examId);
+            } else if (userResults.length > 0) {
+                // Show most recent result
+                const latest = userResults[userResults.length - 1];
+                showLatestResult(latest.percentage, latest.examId);
+            } else {
+                // No results yet
+                document.getElementById('latestResultContainer').style.display = 'none';
+            }
+            
+            updateStatistics();
+            renderResultsTable();
+        }
+
+        function showLatestResult(score, examId) {
+            const exams = JSON.parse(localStorage.getItem('exams')) || [];
+            const results = JSON.parse(localStorage.getItem('results')) || [];
+            
+            const exam = exams.find(e => e.id === parseInt(examId));
+            const result = results.find(r => r.examId === parseInt(examId) && r.studentId === currentUser.id);
+            
+            if (!exam || !result) {
+                document.getElementById('latestResultContainer').style.display = 'none';
+                return;
+            }
+
+            latestResult = result;
+            
+            // Update result display
+            document.getElementById('resultScore').textContent = Math.round(score) + '%';
+            document.getElementById('resultExamTitle').textContent = exam.title;
+            document.getElementById('correctAnswers').textContent = `${result.score}/${result.totalQuestions}`;
+            document.getElementById('timeTaken').textContent = result.timeTaken;
+            document.getElementById('examDate').textContent = new Date(result.date).toLocaleDateString();
+            
+            // Set message and icon based on score
+            const percentage = parseFloat(score);
+            if (percentage >= 70) {
+                document.getElementById('resultMessage').textContent = 'Excellent! You have passed with flying colors.';
+                document.getElementById('resultIcon').className = 'fas fa-trophy';
+            } else if (percentage >= 50) {
+                document.getElementById('resultMessage').textContent = 'Good job! You have passed the exam.';
+                document.getElementById('resultIcon').className = 'fas fa-award';
+            } else {
+                document.getElementById('resultMessage').textContent = 'You need more practice. Try again!';
+                document.getElementById('resultIcon').className = 'fas fa-redo';
+            }
+            
+            document.getElementById('latestResultContainer').style.display = 'block';
+        }
+
+        function updateStatistics() {
+            const totalExams = userResults.length;
+            const averageScore = totalExams > 0 ? 
+                (userResults.reduce((sum, result) => sum + parseFloat(result.percentage), 0) / totalExams).toFixed(1) : 0;
+            const passRate = totalExams > 0 ? 
+                ((userResults.filter(result => result.percentage >= 50).length / totalExams) * 100).toFixed(1) : 0;
+            const bestScore = totalExams > 0 ? 
+                Math.max(...userResults.map(result => result.percentage)) : 0;
+
+            document.getElementById('totalExamsTaken').textContent = totalExams;
+            document.getElementById('averageScore').textContent = averageScore + '%';
+            document.getElementById('passRate').textContent = passRate + '%';
+            document.getElementById('bestScore').textContent = Math.round(bestScore) + '%';
+        }
+
+        function renderResultsTable() {
+            const table = document.getElementById('resultsTable');
+            const exams = JSON.parse(localStorage.getItem('exams')) || [];
+            
+            table.innerHTML = '';
+
+            if (userResults.length === 0) {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td colspan="7" class="empty-state">
+                        <i class="fas fa-clipboard-list"></i>
+                        <p>No exam results yet</p>
+                        <small>Take your first exam to see results here</small>
+                    </td>
+                `;
+                table.appendChild(row);
+                return;
+            }
+
+            // Sort results by date (newest first)
+            const sortedResults = userResults.sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            sortedResults.forEach(result => {
+                const exam = exams.find(e => e.id === result.examId);
+                if (!exam) return;
+
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>
+                        <strong>${exam.title}</strong>
+                        <br><small>${exam.subjectName || 'General'}</small>
+                    </td>
+                    <td>${new Date(result.date).toLocaleDateString()}</td>
+                    <td>
+                        <div class="score-display">
+                            <span class="score-value">${result.percentage}%</span>
+                            <small>${result.score}/${result.totalQuestions}</small>
+                        </div>
+                    </td>
+                    <td>${result.score}/${result.totalQuestions}</td>
+                    <td>${result.timeTaken}</td>
+                    <td>
+                        <span class="status-badge ${result.percentage >= 50 ? 'status-passed' : 'status-failed'}">
+                            ${result.percentage >= 50 ? 'Passed' : 'Failed'}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn-outline btn-sm" onclick="viewResultDetails(${result.id})">
+                            <i class="fas fa-eye"></i> View Details
+                        </button>
+                    </td>
+                `;
+                table.appendChild(row);
+            });
+        }
+
+        function viewDetailedResults() {
+            if (!latestResult) return;
+            viewResultDetails(latestResult.id);
+        }
+
+        function viewResultDetails(resultId) {
+            const result = userResults.find(r => r.id === resultId);
+            const exams = JSON.parse(localStorage.getItem('exams')) || [];
+            const exam = exams.find(e => e.id === result.examId);
+            
+            if (!result || !exam) return;
+
+            const modal = document.getElementById('detailedResultsModal');
+            const content = document.getElementById('detailedResultsContent');
+            
+            let questionDetails = '';
+            if (result.answers && result.answers.length > 0) {
+                questionDetails = result.answers.map((answer, index) => {
+                    const question = exam.questions.find(q => q.id === answer.questionId) || exam.questions[index];
+                    const userAnswer = question.options[answer.selectedAnswer];
+                    const correctAnswer = question.options[question.correctAnswer];
+                    
+                    return `
+                        <div class="question-result ${answer.correct ? 'correct' : 'incorrect'}">
+                            <div class="question-header">
+                                <h4>Question ${index + 1}</h4>
+                                <span class="question-marks">${question.marks || 1} mark${question.marks !== 1 ? 's' : ''}</span>
+                            </div>
+                            <p class="question-text">${question.text}</p>
+                            <div class="answer-comparison">
+                                <div class="answer ${answer.correct ? 'correct' : 'incorrect'}">
+                                    <strong>Your Answer:</strong> ${userAnswer || 'Not answered'}
+                                    ${answer.correct ? '<i class="fas fa-check"></i>' : '<i class="fas fa-times"></i>'}
+                                </div>
+                                ${!answer.correct ? `
+                                    <div class="answer correct">
+                                        <strong>Correct Answer:</strong> ${correctAnswer}
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } else {
+                questionDetails = `
+                    <div class="no-details">
+                        <i class="fas fa-info-circle"></i>
+                        <p>Detailed question analysis not available for this exam</p>
+                    </div>
+                `;
+            }
+            
+            content.innerHTML = `
+                <div class="result-summary">
+                    <h4>${exam.title}</h4>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <span class="summary-label">Overall Score:</span>
+                            <span class="summary-value">${result.percentage}%</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Correct Answers:</span>
+                            <span class="summary-value">${result.score}/${result.totalQuestions}</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Time Taken:</span>
+                            <span class="summary-value">${result.timeTaken}</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Date:</span>
+                            <span class="summary-value">${new Date(result.date).toLocaleDateString()}</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="questions-breakdown">
+                    <h4>Question Breakdown</h4>
+                    <div class="questions-list">
+                        ${questionDetails}
+                    </div>
+                </div>
+            `;
+            
+            modal.style.display = 'block';
+        }
+
+        function closeDetailedModal() {
+            document.getElementById('detailedResultsModal').style.display = 'none';
+        }
+
+        function refreshResults() {
+            loadResults();
+            showNotification('Results refreshed!', 'success');
+        }
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal')) {
+                e.target.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

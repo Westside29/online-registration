@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Examination System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <nav class="navbar">
+                <div class="nav-brand">
+                    <div class="logo-placeholder">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h1>Online Examination System</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#terms">Terms</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="nav-buttons">
+                    <button class="btn-secondary" id="loginBtn">Login</button>
+                    <button class="btn-primary" id="registerBtn">Register</button>
+                </div>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="hero-content">
+                    <h2>Welcome to the Future of Examinations</h2>
+                    <p>Streamline your testing process with our comprehensive online examination platform. Efficient, secure, and user-friendly for educational institutions and corporate training.</p>
+                    <div class="hero-buttons">
+                        <button class="btn-primary" id="heroRegisterBtn">Get Started</button>
+                        <button class="btn-secondary" id="learnMoreBtn">Learn More</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="floating-card">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h3>Student Portal</h3>
+                        <p>Take exams and view results</p>
+                    </div>
+                    <div class="floating-card">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <h3>Examiner Portal</h3>
+                        <p>Create and manage exams</p>
+                    </div>
+                    <div class="floating-card">
+                        <i class="fas fa-user-shield"></i>
+                        <h3>Admin Portal</h3>
+                        <p>Oversee the entire system</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="features" class="features">
+                <h2>System Features</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-user-cog"></i>
+                        <h3>Admin Module</h3>
+                        <p>Full system control, user management, subject management, and comprehensive reporting with real-time analytics.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> User Management</li>
+                            <li><i class="fas fa-check"></i> System Analytics</li>
+                            <li><i class="fas fa-check"></i> Content Management</li>
+                        </ul>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-user-graduate"></i>
+                        <h3>Student Module</h3>
+                        <p>Register, take exams, view results, and manage your profile with ease. Real-time progress tracking.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> Online Exam Taking</li>
+                            <li><i class="fas fa-check"></i> Result Analytics</li>
+                            <li><i class="fas fa-check"></i> Progress Tracking</li>
+                        </ul>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-user-tie"></i>
+                        <h3>Examiner Module</h3>
+                        <p>Create exams, set questions, schedule tests, and evaluate submissions with advanced assessment tools.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> Exam Creation</li>
+                            <li><i class="fas fa-check"></i> Automated Grading</li>
+                            <li><i class="fas fa-check"></i> Performance Analytics</li>
+                        </ul>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Security Features</h3>
+                        <p>Advanced security protocols including anti-cheating measures, secure browser, and data encryption.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> Anti-Cheating System</li>
+                            <li><i class="fas fa-check"></i> Data Encryption</li>
+                            <li><i class="fas fa-check"></i> Secure Browser</li>
+                        </ul>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-chart-bar"></i>
+                        <h3>Analytics & Reporting</h3>
+                        <p>Comprehensive reporting with detailed analytics, performance metrics, and customizable dashboards.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> Performance Reports</li>
+                            <li><i class="fas fa-check"></i> Custom Dashboards</li>
+                            <li><i class="fas fa-check"></i> Export Capabilities</li>
+                        </ul>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>Mobile Responsive</h3>
+                        <p>Fully responsive design that works seamlessly across all devices - desktop, tablet, and mobile.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> Cross-Platform</li>
+                            <li><i class="fas fa-check"></i> Mobile Optimized</li>
+                            <li><i class="fas fa-check"></i> Offline Capability</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="about" class="about">
+                <h2>About Our System</h2>
+                <div class="about-content">
+                    <div class="about-card">
+                        <h3><i class="fas fa-bullseye"></i> Our Mission</h3>
+                        <p>To revolutionize the examination process by providing a secure, efficient, and user-friendly platform that caters to educational institutions, corporate training programs, and certification bodies worldwide.</p>
+                    </div>
+                    <div class="about-card">
+                        <h3><i class="fas fa-eye"></i> Our Vision</h3>
+                        <p>To become the global leader in online assessment solutions, empowering organizations to conduct fair, transparent, and efficient evaluations while enhancing the learning experience.</p>
+                    </div>
+                    <div class="about-card">
+                        <h3><i class="fas fa-history"></i> Our Story</h3>
+                        <p>Founded in 2020, our platform has evolved through continuous innovation and feedback from educational experts, resulting in a robust system trusted by institutions globally.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Replace your existing Terms section with this -->
+            <section id="terms" class="terms">
+                <h2>Terms & Conditions</h2>
+                <div class="terms-content">
+                    <div class="terms-section">
+                        <h3>1. Acceptance of Terms</h3>
+                        <p>By accessing and using this Online Examination System, you accept and agree to be bound by the terms and provision of this agreement.</p>
+                    </div>
+                    
+                    <div class="terms-section">
+                        <h3>2. Use License</h3>
+                        <p>Permission is granted to temporarily use this system for personal, non-commercial transitory viewing only. This is the grant of a license, not a transfer of title.</p>
+                    </div>
+                    
+                    <div class="terms-section">
+                        <h3>3. User Accounts</h3>
+                        <p>When you create an account with us, you must provide information that is accurate, complete, and current at all times.</p>
+                        <ul>
+                            <li>You are responsible for safeguarding the password</li>
+                            <li>You agree not to disclose your password to any third party</li>
+                            <li>You must notify us immediately upon becoming aware of any breach of security</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="terms-section">
+                        <h3>4. Examination Rules</h3>
+                        <p>All users must adhere to the following examination rules:</p>
+                        <ul>
+                            <li>No unauthorized assistance during examinations</li>
+                            <li>No sharing of examination content</li>
+                            <li>Strict adherence to time limits</li>
+                            <li>Maintain academic integrity at all times</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="terms-section">
+                        <h3>5. Privacy Policy</h3>
+                        <p>Your privacy is important to us. Our Privacy Policy explains how we collect, use, and protect your personal information.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Replace your existing Contact section with this -->
+            <section id="contact" class="contact">
+                <h2>Contact Us</h2>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h3>Get In Touch</h3>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Address</h4>
+                                <p>123 Education Street, Learning City, LC 12345</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>Phone</h4>
+                                <p>+266 58824232</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email</h4>
+                                <p>support@examsystem.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>Business Hours</h4>
+                                <p>Monday - Friday: 8:00 AM - 4:30 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form">
+                        <h3>Send us a Message</h3>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="contactName">Full Name</label>
+                                <input type="text" id="contactName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactEmail">Email</label>
+                                <input type="email" id="contactEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactSubject">Subject</label>
+                                <input type="text" id="contactSubject" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactMessage">Message</label>
+                                <textarea id="contactMessage" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Login to Your Account</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="userType">Login As</label>
+                    <select id="userType" required>
+                        <option value="">Select User Type</option>
+                        <option value="student">Student</option>
+                        <option value="examiner">Examiner</option>
+                        <option value="admin">Administrator</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+            <p>Don't have an account? <a href="#" id="switchToRegister">Register here</a></p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Create New Account</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerName">Full Name</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerConfirmPassword">Confirm Password</label>
+                    <input type="password" id="registerConfirmPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerUserType">Register As</label>
+                    <select id="registerUserType" required>
+                        <option value="">Select User Type</option>
+                        <option value="student">Student</option>
+                        <option value="examiner">Examiner</option>
+                        <option value="admin">Administrator</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <input type="checkbox" id="agreeTerms" required>
+                    <label for="agreeTerms">I agree to the <a href="#terms">Terms and Conditions</a></label>
+                </div>
+                <button type="submit" class="btn-primary">Register</button>
+            </form>
+            <p>Already have an account? <a href="#" id="switchToLogin">Login here</a></p>
+        </div>
+    </div>
+
+    
+
+    <script>
+        // Initialize localStorage with enhanced sample data
+        function initializeLocalStorage() {
+            console.log("Initializing localStorage...");
+            
+            if (!localStorage.getItem('users')) {
+                const defaultUsers = [
+                    { 
+                        id: 1, 
+                        name: 'Admin User', 
+                        email: 'admin@example.com', 
+                        password: 'admin123', 
+                        type: 'admin',
+                        createdAt: new Date().toISOString(),
+                        status: 'active'
+                    },
+                    { 
+                        id: 2, 
+                        name: 'John Student', 
+                        email: 'student@example.com', 
+                        password: 'student123', 
+                        type: 'student',
+                        createdAt: new Date().toISOString(),
+                        status: 'active'
+                    },
+                    { 
+                        id: 3, 
+                        name: 'Mr. Morutoa', 
+                        email: 'examiner@example.com', 
+                        password: 'examiner123', 
+                        type: 'examiner',
+                        createdAt: new Date().toISOString(),
+                        status: 'active'
+                    },
+                    { 
+                        id: 4, 
+                        name: 'Sarah Johnson', 
+                        email: 'sarah@example.com', 
+                        password: 'sarah123', 
+                        type: 'student',
+                        createdAt: new Date().toISOString(),
+                        status: 'active'
+                    },
+                    { 
+                        id: 5, 
+                        name: 'Prof. Wilson', 
+                        email: 'wilson@example.com', 
+                        password: 'wilson123', 
+                        type: 'examiner',
+                        createdAt: new Date().toISOString(),
+                        status: 'active'
+                    }
+                ];
+                localStorage.setItem('users', JSON.stringify(defaultUsers));
+                console.log("Default users created");
+            }
+
+            if (!localStorage.getItem('subjects')) {
+                const defaultSubjects = [
+                    { 
+                        id: 1, 
+                        name: 'Algebra', 
+                        description: 'Algebra, Calculus, Geometry',
+                        createdAt: new Date().toISOString(),
+                        status: 'active'
+                    },
+                    { 
+                        id: 2, 
+                        name: 'Web Design', 
+                        description: 'Basics, Design, Web',
+                        createdAt: new Date().toISOString(),
+                        status: 'active'
+                    },
+                    { 
+                        id: 3, 
+                        name: 'Business Management', 
+                        description: 'Business, Finances, Data',
+                        createdAt: new Date().toISOString(),
+                        status: 'active'
+                    },
+                    { 
+                        id: 4, 
+                        name: 'Computer Science', 
+                        description: 'Programming, Algorithms, Data Structures',
+                        createdAt: new Date().toISOString(),
+                        status: 'active'
+                    }
+                ];
+                localStorage.setItem('subjects', JSON.stringify(defaultSubjects));
+            }
+
+            if (!localStorage.getItem('exams')) {
+                const defaultExams = [
+                    { 
+                        id: 1, 
+                        title: 'Algebra Midterm Exam', 
+                        subjectId: 1,
+                        subjectName: 'Algebra',
+                        examinerId: 3,
+                        examinerName: 'Mr. Morutoa',
+                        duration: 60,
+                        passingMarks: 50,
+                        questions: [
+                            { 
+                                id: 1, 
+                                text: 'What is 2+2?', 
+                                type: 'multiple_choice',
+                                options: ['3', '4', '5', '6'], 
+                                correctAnswer: 1,
+                                difficulty: 'easy',
+                                marks: 5
+                            },
+                            { 
+                                id: 2, 
+                                text: 'Solve for x: 2x = 10', 
+                                type: 'multiple_choice',
+                                options: ['5', '10', '15', '20'], 
+                                correctAnswer: 0,
+                                difficulty: 'easy',
+                                marks: 5
+                            },
+                            { 
+                                id: 3, 
+                                text: 'What is the derivative of x²?', 
+                                type: 'multiple_choice',
+                                options: ['x', '2x', '2', 'x²'], 
+                                correctAnswer: 1,
+                                difficulty: 'medium',
+                                marks: 10
+                            }
+                        ],
+                        totalQuestions: 3,
+                        totalMarks: 20,
+                        status: 'active',
+                        settings: {
+                            shuffleQuestions: false,
+                            shuffleOptions: false,
+                            showResults: true,
+                            allowRetake: false,
+                            maxAttempts: 1
+                        },
+                        createdAt: new Date().toISOString(),
+                        scheduledFor: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString()
+                    },
+                    { 
+                        id: 2, 
+                        title: 'Web Design Quiz', 
+                        subjectId: 2,
+                        subjectName: 'Web Design',
+                        examinerId: 3,
+                        examinerName: 'Mr. Morutoa',
+                        duration: 30,
+                        passingMarks: 50,
+                        questions: [
+                            { 
+                                id: 1, 
+                                text: 'What does CSS stand for?', 
+                                type: 'multiple_choice',
+                                options: ['Computer Style Sheets', 'Creative Style System', 'Cascading Style Sheets', 'Colorful Style Sheets'], 
+                                correctAnswer: 2,
+                                difficulty: 'easy',
+                                marks: 10
+                            },
+                            { 
+                                id: 2, 
+                                text: 'Which HTML tag is used for the largest heading?', 
+                                type: 'multiple_choice',
+                                options: ['&lt;h6&gt;', '&lt;heading&gt;', '&lt;h1&gt;', '&lt;head&gt;'], 
+                                correctAnswer: 2,
+                                difficulty: 'medium',
+                                marks: 10
+                            }
+                        ],
+                        totalQuestions: 2,
+                        totalMarks: 20,
+                        status: 'active',
+                        settings: {
+                            shuffleQuestions: false,
+                            shuffleOptions: false,
+                            showResults: true,
+                            allowRetake: false,
+                            maxAttempts: 1
+                        },
+                        createdAt: new Date().toISOString(),
+                        scheduledFor: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString()
+                    },
+                    { 
+                        id: 3, 
+                        title: 'Programming Fundamentals', 
+                        subjectId: 4,
+                        subjectName: 'Computer Science',
+                        examinerId: 5,
+                        examinerName: 'Prof. Wilson',
+                        duration: 45,
+                        passingMarks: 60,
+                        questions: [
+                            { 
+                                id: 1, 
+                                text: 'What does HTML stand for?', 
+                                type: 'multiple_choice',
+                                options: ['Hyper Text Markup Language', 'High Tech Modern Language', 'Hyper Transfer Markup Language', 'Home Tool Markup Language'], 
+                                correctAnswer: 0,
+                                difficulty: 'easy',
+                                marks: 5
+                            },
+                            { 
+                                id: 2, 
+                                text: 'Which language is used for web styling?', 
+                                type: 'multiple_choice',
+                                options: ['JavaScript', 'Python', 'CSS', 'HTML'], 
+                                correctAnswer: 2,
+                                difficulty: 'easy',
+                                marks: 5
+                            }
+                        ],
+                        totalQuestions: 2,
+                        totalMarks: 10,
+                        status: 'active',
+                        settings: {
+                            shuffleQuestions: false,
+                            shuffleOptions: false,
+                            showResults: true,
+                            allowRetake: false,
+                            maxAttempts: 1
+                        },
+                        createdAt: new Date().toISOString(),
+                        scheduledFor: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString()
+                    }
+                ];
+                localStorage.setItem('exams', JSON.stringify(defaultExams));
+            }
+
+            if (!localStorage.getItem('results')) {
+                const defaultResults = [
+                    {
+                        id: 1,
+                        studentId: 2,
+                        studentName: 'John Student',
+                        examId: 1,
+                        examTitle: 'Algebra Midterm Exam',
+                        score: 15,
+                        totalMarks: 20,
+                        totalQuestions: 3,
+                        percentage: 75,
+                        answers: [
+                            { questionId: 1, selectedAnswer: 1, correct: true, marks: 5 },
+                            { questionId: 2, selectedAnswer: 0, correct: true, marks: 5 },
+                            { questionId: 3, selectedAnswer: 1, correct: true, marks: 5 }
+                        ],
+                        timeTaken: 25,
+                        date: new Date().toISOString(),
+                        evaluated: true,
+                        status: 'completed'
+                    },
+                    {
+                        id: 2,
+                        studentId: 2,
+                        studentName: 'John Student',
+                        examId: 2,
+                        examTitle: 'Web Design Quiz',
+                        score: 15,
+                        totalMarks: 20,
+                        totalQuestions: 2,
+                        percentage: 75,
+                        answers: [
+                            { questionId: 1, selectedAnswer: 2, correct: true, marks: 10 },
+                            { questionId: 2, selectedAnswer: 2, correct: true, marks: 5 }
+                        ],
+                        timeTaken: 18,
+                        date: new Date().toISOString(),
+                        evaluated: true,
+                        status: 'completed'
+                    },
+                    {
+                        id: 3,
+                        studentId: 4,
+                        studentName: 'Sarah Johnson',
+                        examId: 1,
+                        examTitle: 'Algebra Midterm Exam',
+                        score: 10,
+                        totalMarks: 20,
+                        totalQuestions: 3,
+                        percentage: 50,
+                        answers: [
+                            { questionId: 1, selectedAnswer: 1, correct: true, marks: 5 },
+                            { questionId: 2, selectedAnswer: 0, correct: true, marks: 5 },
+                            { questionId: 3, selectedAnswer: 0, correct: false, marks: 0 }
+                        ],
+                        timeTaken: 35,
+                        date: new Date().toISOString(),
+                        evaluated: true,
+                        status: 'completed'
+                    }
+                ];
+                localStorage.setItem('results', JSON.stringify(defaultResults));
+            }
+        }
+
+        // DOM Elements
+        const loginBtn = document.getElementById('loginBtn');
+        const registerBtn = document.getElementById('registerBtn');
+        const heroRegisterBtn = document.getElementById('heroRegisterBtn');
+        const learnMoreBtn = document.getElementById('learnMoreBtn');
+        const loginModal = document.getElementById('loginModal');
+        const registerModal = document.getElementById('registerModal');
+        const switchToRegister = document.getElementById('switchToRegister');
+        const switchToLogin = document.getElementById('switchToLogin');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const contactForm = document.getElementById('contactForm');
+
+        // Modal functionality
+        function openModal(modal) {
+            if (modal) modal.style.display = 'block';
+        }
+
+        function closeModal(modal) {
+            if (modal) modal.style.display = 'none';
+        }
+
+        // Event Listeners for main page
+        if (loginBtn) loginBtn.addEventListener('click', () => openModal(loginModal));
+        if (registerBtn) registerBtn.addEventListener('click', () => openModal(registerModal));
+        if (heroRegisterBtn) heroRegisterBtn.addEventListener('click', () => openModal(registerModal));
+        if (learnMoreBtn) learnMoreBtn.addEventListener('click', () => {
+            document.getElementById('features').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        if (switchToRegister) switchToRegister.addEventListener('click', (e) => {
+            e.preventDefault();
+            closeModal(loginModal);
+            openModal(registerModal);
+        });
+
+        if (switchToLogin) switchToLogin.addEventListener('click', (e) => {
+            e.preventDefault();
+            closeModal(registerModal);
+            openModal(loginModal);
+        });
+
+        // Close modal when clicking on X
+        document.querySelectorAll('.close').forEach(closeBtn => {
+            closeBtn.addEventListener('click', function() {
+                const modal = this.closest('.modal');
+                closeModal(modal);
+            });
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === loginModal) closeModal(loginModal);
+            if (e.target === registerModal) closeModal(registerModal);
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Contact Form Handler
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const name = document.getElementById('contactName').value;
+                const email = document.getElementById('contactEmail').value;
+                const subject = document.getElementById('contactSubject').value;
+                const message = document.getElementById('contactMessage').value;
+                
+                // In a real application, you would send this data to a server
+                console.log('Contact form submitted:', { name, email, subject, message });
+                
+                showNotification('Thank you for your message! We will get back to you soon.', 'success');
+                contactForm.reset();
+            });
+        }
+
+        // User Registration
+        if (registerForm) {
+            registerForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const name = document.getElementById('registerName').value;
+                const email = document.getElementById('registerEmail').value;
+                const password = document.getElementById('registerPassword').value;
+                const confirmPassword = document.getElementById('registerConfirmPassword').value;
+                const userType = document.getElementById('registerUserType').value;
+                const agreeTerms = document.getElementById('agreeTerms').checked;
+                
+                // Validation
+                if (!agreeTerms) {
+                    showNotification('You must agree to the terms and conditions!', 'error');
+                    return;
+                }
+
+                if (password !== confirmPassword) {
+                    showNotification('Passwords do not match!', 'error');
+                    return;
+                }
+                
+                if (password.length < 6) {
+                    showNotification('Password must be at least 6 characters long!', 'error');
+                    return;
+                }
+                
+                // Check if user already exists
+                const users = JSON.parse(localStorage.getItem('users'));
+                const existingUser = users.find(user => user.email === email);
+                
+                if (existingUser) {
+                    showNotification('User with this email already exists!', 'error');
+                    return;
+                }
+                
+                // Create new user
+                const newUser = {
+                    id: users.length > 0 ? Math.max(...users.map(u => u.id)) + 1 : 1,
+                    name,
+                    email,
+                    password,
+                    type: userType,
+                    createdAt: new Date().toISOString(),
+                    status: 'active'
+                };
+                
+                users.push(newUser);
+                localStorage.setItem('users', JSON.stringify(users));
+                
+                showNotification('Registration successful! Please login.', 'success');
+                closeModal(registerModal);
+                openModal(loginModal);
+                registerForm.reset();
+            });
+        }
+
+        // User Login - FIXED VERSION
+        if (loginForm) {
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+                const userType = document.getElementById('userType').value;
+                
+                console.log("Login attempt:", { email, password, userType });
+                
+                // Find user
+                const users = JSON.parse(localStorage.getItem('users'));
+                const user = users.find(u => u.email === email && u.password === password && u.type === userType);
+                
+                if (user) {
+                    console.log("Login successful:", user);
+                    // Store current user in session
+                    sessionStorage.setItem('currentUser', JSON.stringify(user));
+                    
+                    // Redirect to appropriate dashboard - FIXED PATHS
+                    redirectToDashboard(user.type);
+                    
+                    closeModal(loginModal);
+                } else {
+                    console.log("Login failed - no matching user found");
+                    showNotification('Invalid credentials or user type!', 'error');
+                }
+            });
+        }
+
+        // FIXED Redirect to dashboard based on user type
+        function redirectToDashboard(userType) {
+            console.log("Redirecting to:", userType);
+            
+            switch(userType) {
+                case 'admin':
+                    window.location.href = 'admin/admin-dashboard.html';
+                    break;
+                case 'student':
+                    window.location.href = 'student/student-dashboard.html';
+                    break;
+                case 'examiner':
+                    window.location.href = 'examiner/examiner-dashboard.html';
+                    break;
+                default:
+                    showNotification('Unknown user type!', 'error');
+            }
+        }
+
+        // Notification System
+        function showNotification(message, type = 'success') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 20px;
+                background: ${type === 'success' ? '#d4edda' : '#f8d7da'};
+                color: ${type === 'success' ? '#155724' : '#721c24'};
+                border: 1px solid ${type === 'success' ? '#c3e6cb' : '#f5c6cb'};
+                border-radius: 5px;
+                z-index: 1000;
+                max-width: 300px;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            `;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                ${message}
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+            }, 3000);
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log("DOM loaded, initializing app...");
+            initializeLocalStorage();
+        });
+
+        // Make functions globally available
+        window.redirectToDashboard = redirectToDashboard;
+        window.showNotification = showNotification;
+    </script>
+</body>
+</html>

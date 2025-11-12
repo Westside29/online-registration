@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Schedule - Online Examination System</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-graduation-cap"></i> Exam System</h2>
+                <div class="user-info">
+                    <div class="user-avatar" id="examinerAvatar">MO</div>
+                    <div>
+                        <div class="user-name" id="examinerName">Mofolo Examiner</div>
+                        <div class="user-role">Examiner</div>
+                    </div>
+                </div>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="menu-item">
+                    <a href="examiner/examiner-dashboard.html">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="create-exam.html">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Create Exam</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="manage-questions.html">
+                        <i class="fas fa-question-circle"></i>
+                        <span>Manage Questions</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="exam-schedule.html" class="active">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Exam Schedule</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="view-submissions.html">
+                        <i class="fas fa-tasks"></i>
+                        <span>View Submissions</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-header">
+                <h1>Exam Schedule</h1>
+                <div class="user-actions">
+                    <div class="notification-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge" id="notificationCount">0</span>
+                    </div>
+                    <button class="btn-secondary" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- Schedule Statistics -->
+            <div class="dashboard-cards">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Scheduled Exams</div>
+                        <div class="card-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="scheduledExams">0</div>
+                    <div class="card-description">Upcoming exams</div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Active Exams</div>
+                        <div class="card-icon">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="activeExams">0</div>
+                    <div class="card-description">Currently running</div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Completed Exams</div>
+                        <div class="card-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="completedExams">0</div>
+                    <div class="card-description">Finished exams</div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Next Exam</div>
+                        <div class="card-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="nextExamDate">-</div>
+                    <div class="card-description">Nearest schedule</div>
+                </div>
+            </div>
+
+            <!-- Calendar View and Filters -->
+            <div class="schedule-container">
+                <div class="calendar-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Exam Calendar</h3>
+                            <div class="calendar-actions">
+                                <button class="btn-secondary" onclick="previousMonth()">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <span id="currentMonth">November 2023</span>
+                                <button class="btn-secondary" onclick="nextMonth()">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="calendar" id="calendar">
+                                <!-- Calendar will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="schedule-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Upcoming Exams</h3>
+                            <div class="table-actions">
+                                <button class="btn-success" onclick="showScheduleExamModal()">
+                                    <i class="fas fa-plus"></i> Schedule Exam
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="upcoming-exams" id="upcomingExams">
+                                <!-- Upcoming exams will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scheduled Exams Table -->
+            <div class="table-container mt-4">
+                <div class="table-header">
+                    <h2>All Scheduled Exams</h2>
+                    <div class="table-actions">
+                        <button class="btn-secondary" onclick="refreshSchedule()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+                <div class="table-filters">
+                    <div class="filter-group">
+                        <label for="statusFilter">Filter by Status:</label>
+                        <select id="statusFilter" onchange="filterExams()">
+                            <option value="">All Status</option>
+                            <option value="scheduled">Scheduled</option>
+                            <option value="active">Active</option>
+                            <option value="completed">Completed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="dateRangeFilter">Date Range:</label>
+                        <select id="dateRangeFilter" onchange="filterExams()">
+                            <option value="">All Dates</option>
+                            <option value="today">Today</option>
+                            <option value="week">This Week</option>
+                            <option value="month">This Month</option>
+                            <option value="future">Future</option>
+                            <option value="past">Past</option>
+                        </select>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Exam</th>
+                            <th>Subject</th>
+                            <th>Scheduled Date</th>
+                            <th>Duration</th>
+                            <th>Participants</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scheduleTable">
+                        <!-- Schedule will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Schedule Exam Modal -->
+    <div id="scheduleExamModal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3>Schedule Exam</h3>
+                <span class="close" onclick="closeScheduleModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="scheduleExamForm">
+                    <div class="form-group">
+                        <label for="scheduleExamSelect">Select Exam *</label>
+                        <select id="scheduleExamSelect" required>
+                            <option value="">Select Exam to Schedule</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="examDate">Exam Date *</label>
+                            <input type="date" id="examDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="examTime">Start Time *</label>
+                            <input type="time" id="examTime" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="examInstructions">Special Instructions</label>
+                        <textarea id="examInstructions" rows="3" placeholder="Any special instructions for students..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="autoStart"> Auto Start
+                        </label>
+                        <small>Automatically start exam at scheduled time</small>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="closeScheduleModal()">Cancel</button>
+                        <button type="submit" class="btn-primary">Schedule Exam</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Schedule Modal -->
+    <div id="editScheduleModal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3>Edit Exam Schedule</h3>
+                <span class="close" onclick="closeEditScheduleModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="editScheduleForm">
+                    <input type="hidden" id="editExamId">
+                    <div id="editScheduleContent">
+                        <!-- Content will be populated by JavaScript -->
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="closeEditScheduleModal()">Cancel</button>
+                        <button type="submit" class="btn-primary">Update Schedule</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Link to global JS -->
+    <script src="../script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+    <!-- Exam Schedule Logic -->
+    <script>
+        let currentDate = new Date();
+        let filteredExams = [];
+
+        // Initialize when DOM loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeExamSchedule();
+        });
+
+        function initializeExamSchedule() {
+            const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+            
+            // Security check
+            if (!currentUser || currentUser.type !== 'examiner') {
+                window.location.href = '../index.html';
+                return;
+            }
+
+            // Load examiner info
+            document.getElementById('examinerName').textContent = currentUser.name;
+            document.getElementById('examinerAvatar').textContent = 
+                currentUser.name.split(' ').map(n => n[0]).join('').toUpperCase();
+
+            loadSchedule();
+            populateExamDropdown();
+            renderCalendar();
+            setupEventListeners();
+            
+            // Form submissions
+            document.getElementById('scheduleExamForm').addEventListener('submit', handleScheduleExam);
+            document.getElementById('editScheduleForm').addEventListener('submit', handleEditSchedule);
+        }
+
+        function loadSchedule() {
+            const exams = JSON.parse(localStorage.getItem('exams')) || [];
+            const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+            
+            // Filter exams for current examiner
+            filteredExams = exams.filter(exam => exam.examinerId === currentUser.id);
+            
+            updateScheduleStats();
+            renderUpcomingExams();
+            renderScheduleTable();
+            updateNotifications();
+        }
+
+        function updateScheduleStats() {
+            const scheduledExams = filteredExams.filter(exam => exam.status === 'scheduled').length;
+            const activeExams = filteredExams.filter(exam => exam.status === 'active').length;
+            const completedExams = filteredExams.filter(exam => exam.status === 'completed').length;
+            
+            // Find next exam date
+            const upcomingExams = filteredExams.filter(exam => 
+                exam.status === 'scheduled' && exam.scheduledDate
+            );
+            
+            let nextExamDate = '-';
+            if (upcomingExams.length > 0) {
+                const nearestExam = upcomingExams.reduce((nearest, exam) => {
+                    return new Date(exam.scheduledDate) < new Date(nearest.scheduledDate) ? exam : nearest;
+                });
+                nextExamDate = new Date(nearestExam.scheduledDate).toLocaleDateString();
+            }
+
+            document.getElementById('scheduledExams').textContent = scheduledExams;
+            document.getElementById('activeExams').textContent = activeExams;
+            document.getElementById('completedExams').textContent = completedExams;
+            document.getElementById('nextExamDate').textContent = nextExamDate;
+        }
+
+        function updateNotifications() {
+            const today = new Date().toISOString().split('T')[0];
+            const examsToday = filteredExams.filter(exam => 
+                exam.scheduledDate === today && exam.status === 'scheduled'
+            ).length;
+            
+            document.getElementById('notificationCount').textContent = examsToday;
+        }
+
+        function renderCalendar() {
+            const calendar = document.getElementById('calendar');
+            const monthYear = document.getElementById('currentMonth');
+            
+            // Set month year display
+            monthYear.textContent = currentDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+            
+            // Get first day of month and total days
+            const firstDay = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
+            const lastDay = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0);
+            const totalDays = lastDay.getDate();
+            const startingDay = firstDay.getDay(); // 0 = Sunday, 1 = Monday, etc.
+            
+            calendar.innerHTML = '';
+            
+            // Add day headers
+            const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            days.forEach(day => {
+                const dayHeader = document.createElement('div');
+                dayHeader.className = 'calendar-header';
+                dayHeader.textContent = day;
+                calendar.appendChild(dayHeader);
+            });
+            
+            // Add empty cells for days before first day of month
+            for (let i = 0; i < startingDay; i++) {
+                const emptyDay = document.createElement('div');
+                emptyDay.className = 'calendar-day other-month';
+                calendar.appendChild(emptyDay);
+            }
+            
+            // Add days of month
+            const today = new Date();
+            const todayStr = today.toISOString().split('T')[0];
+            
+            for (let day = 1; day <= totalDays; day++) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+                
+                const dateStr = `${currentDate.getFullYear()}-${(currentDate.getMonth() + 1).toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
+                
+                // Check if today
+                if (dateStr === todayStr) {
+                    dayElement.classList.add('today');
+                }
+                
+                // Check if has exams
+                const dayExams = filteredExams.filter(exam => exam.scheduledDate === dateStr);
+                
+                if (dayExams.length > 0) {
+                    dayElement.classList.add('has-exam');
+                }
+                
+                dayElement.innerHTML = `
+                    <div class="day-number">${day}</div>
+                    ${dayExams.map(exam => `
+                        <div class="exam-event" onclick="viewDayExams('${dateStr}')" title="${exam.title}">
+                            ${exam.title}
+                        </div>
+                    `).join('')}
+                `;
+                
+                calendar.appendChild(dayElement);
+            }
+        }
+
+        function renderUpcomingExams() {
+            const upcomingContainer = document.getElementById('upcomingExams');
+            const today = new Date().toISOString().split('T')[0];
+            
+            const upcomingExams = filteredExams
+                .filter(exam => exam.status === 'scheduled' && exam.scheduledDate && exam.scheduledDate >= today)
+                .sort((a, b) => new Date(a.scheduledDate) - new Date(b.scheduledDate))
+                .slice(0, 5);
+            
+            upcomingContainer.innerHTML = '';
+            
+            if (upcomingExams.length === 0) {
+                upcomingContainer.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-calendar-times"></i>
+                        <p>No upcoming exams scheduled</p>
+                        <button class="btn-primary" onclick="showScheduleExamModal()">
+                            <i class="fas fa-plus"></i> Schedule First Exam
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            
+            upcomingExams.forEach(exam => {
+                const examElement = document.createElement('div');
+                examElement.className = 'upcoming-exam';
+                examElement.innerHTML = `
+                    <h4>${exam.title}</h4>
+                    <div class="exam-date">
+                        <i class="fas fa-calendar-alt"></i> ${new Date(exam.scheduledDate).toLocaleDateString()}
+                    </div>
+                    <div class="exam-details">
+                        <span><i class="fas fa-clock"></i> ${exam.duration} mins</span>
+                        <span><i class="fas fa-question-circle"></i> ${exam.questions ? exam.questions.length : 0} questions</span>
+                        <span class="schedule-status status-${exam.status}">${exam.status}</span>
+                    </div>
+                `;
+                upcomingContainer.appendChild(examElement);
+            });
+        }
+
+        function renderScheduleTable() {
+            const table = document.getElementById('scheduleTable');
+            const statusFilter = document.getElementById('statusFilter').value;
+            const dateRangeFilter = document.getElementById('dateRangeFilter').value;
+
+            let filteredTableExams = filteredExams.filter(exam => {
+                const matchesStatus = !statusFilter || exam.status === statusFilter;
+                
+                let matchesDateRange = true;
+                if (dateRangeFilter && exam.scheduledDate) {
+                    const examDate = new Date(exam.scheduledDate);
+                    const today = new Date();
+                    today.setHours(0, 0, 0, 0);
+                    
+                    switch(dateRangeFilter) {
+                        case 'today':
+                            matchesDateRange = examDate.toDateString() === today.toDateString();
+                            break;
+                        case 'week':
+                            const weekStart = new Date(today);
+                            weekStart.setDate(today.getDate() - today.getDay());
+                            const weekEnd = new Date(weekStart);
+                            weekEnd.setDate(weekStart.getDate() + 6);
+                            matchesDateRange = examDate >= weekStart && examDate <= weekEnd;
+                            break;
+                        case 'month':
+                            matchesDateRange = examDate.getMonth() === today.getMonth() && 
+                                            examDate.getFullYear() === today.getFullYear();
+                            break;
+                        case 'future':
+                            matchesDateRange = examDate > today;
+                            break;
+                        case 'past':
+                            matchesDateRange = examDate < today;
+                            break;
+                    }
+                }
+                
+                return matchesStatus && matchesDateRange;
+            });
+
+            table.innerHTML = '';
+
+            if (filteredTableExams.length === 0) {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td colspan="7" class="empty-state">
+                        <i class="fas fa-calendar-times"></i>
+                        <p>No exams match your criteria</p>
+                    </td>
+                `;
+                table.appendChild(row);
+                return;
+            }
+
+            filteredTableExams.forEach(exam => {
+                // Calculate participants from results
+                const results = JSON.parse(localStorage.getItem('results')) || [];
+                const examResults = results.filter(result => result.examId === exam.id);
+                const participantCount = [...new Set(examResults.map(r => r.studentId))].length;
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>
+                        <strong>${exam.title}</strong>
+                        <br><small>${exam.subjectName || 'General'}</small>
+                    </td>
+                    <td>${exam.subjectName || 'General'}</td>
+                    <td>
+                        ${exam.scheduledDate ? new Date(exam.scheduledDate).toLocaleDateString() : 'Not scheduled'}
+                        <br><small>${exam.duration} minutes</small>
+                    </td>
+                    <td>${exam.duration} mins</td>
+                    <td>${participantCount}</td>
+                    <td>
+                        <span class="schedule-status status-${exam.status}">
+                            ${exam.status}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="action-buttons-small">
+                            <button class="btn-secondary btn-sm" onclick="editSchedule(${exam.id})">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="btn-danger btn-sm" onclick="cancelExam(${exam.id})" ${exam.status === 'completed' || exam.status === 'cancelled' ? 'disabled' : ''}>
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                            <button class="btn-success btn-sm" onclick="startExamNow(${exam.id})" ${exam.status !== 'scheduled' ? 'disabled' : ''}>
+                                <i class="fas fa-play"></i> Start
+                            </button>
+                        </div>
+                    </td>
+                `;
+                table.appendChild(row);
+            });
+        }
+
+        function populateExamDropdown() {
+            const examSelect = document.getElementById('scheduleExamSelect');
+            const exams = JSON.parse(localStorage.getItem('exams')) || [];
+            const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+            
+            // Filter exams created by this examiner that aren't scheduled
+            const unscheduledExams = exams.filter(exam => 
+                exam.examinerId === currentUser.id && 
+                (!exam.scheduledDate || exam.status === 'inactive')
+            );
+            
+            examSelect.innerHTML = '<option value="">Select Exam to Schedule</option>';
+            unscheduledExams.forEach(exam => {
+                const option = document.createElement('option');
+                option.value = exam.id;
+                option.textContent = `${exam.title} (${exam.subjectName || 'General'})`;
+                examSelect.appendChild(option);
+            });
+        }
+
+        function setupEventListeners() {
+            // Initialize date picker
+            flatpickr("#examDate", {
+                minDate: "today",
+                dateFormat: "Y-m-d",
+            });
+            
+            flatpickr("#editExamDate", {
+                minDate: "today",
+                dateFormat: "Y-m-d",
+            });
+        }
+
+        function previousMonth() {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            renderCalendar();
+        }
+
+        function nextMonth() {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            renderCalendar();
+        }
+
+        function viewDayExams(dateStr) {
+            const dayExams = filteredExams.filter(exam => exam.scheduledDate === dateStr);
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.style.display = 'block';
+            modal.innerHTML = `
+                <div class="modal-content" style="max-width: 500px;">
+                    <div class="modal-header">
+                        <h3>Exams on ${new Date(dateStr).toLocaleDateString()}</h3>
+                        <span class="close" onclick="this.parentElement.parentElement.remove()">&times;</span>
+                    </div>
+                    <div class="modal-body">
+                        <div class="day-exams-list">
+                            ${dayExams.length === 0 ? `
+                                <div class="empty-state">
+                                    <i class="fas fa-calendar-times"></i>
+                                    <p>No exams scheduled for this day</p>
+                                </div>
+                            ` : dayExams.map(exam => `
+                                <div class="day-exam-item">
+                                    <h4>${exam.title}</h4>
+                                    <p><strong>Subject:</strong> ${exam.subjectName || 'General'}</p>
+                                    <p><strong>Duration:</strong> ${exam.duration} minutes</p>
+                                    <p><strong>Questions:</strong> ${exam.questions ? exam.questions.length : 0}</p>
+                                    <p><strong>Status:</strong> <span class="schedule-status status-${exam.status}">${exam.status}</span></p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        function showScheduleExamModal() {
+            populateExamDropdown();
+            document.getElementById('scheduleExamModal').style.display = 'block';
+        }
+
+        function closeScheduleModal() {
+            document.getElementById('scheduleExamModal').style.display = 'none';
+            document.getElementById('scheduleExamForm').reset();
+        }
+
+        function handleScheduleExam(e) {
+            e.preventDefault();
+
+            const examId = parseInt(document.getElementById('scheduleExamSelect').value);
+            const examDate = document.getElementById('examDate').value;
+            const examTime = document.getElementById('examTime').value;
+            const instructions = document.getElementById('examInstructions').value;
+            const autoStart = document.getElementById('autoStart').checked;
+
+            if (!examDate || !examTime) {
+                showNotification('Please select both date and time', 'error');
+                return;
+            }
+
+            // Update exam in localStorage
+            const exams = JSON.parse(localStorage.getItem('exams')) || [];
+            const examIndex = exams.findIndex(e => e.id === examId);
+            
+            if (examIndex !== -1) {
+                exams[examIndex].scheduledDate = examDate;
+                exams[examIndex].scheduledTime = examTime;
+                exams[examIndex].status = 'scheduled';
+                exams[examIndex].instructions = instructions;
+                exams[examIndex].autoStart = autoStart;
+                
+                localStorage.setItem('exams', JSON.stringify(exams));
+                
+                showNotification('Exam scheduled successfully!', 'success');
+                closeScheduleModal();
+                loadSchedule();
+                renderCalendar();
+            } else {
+                showNotification('Exam not found!', 'error');
+            }
+        }
+
+        function editSchedule(examId) {
+            const exams = JSON.parse(localStorage.getItem('exams')) || [];
+            const exam = exams.find(e => e.id === examId);
+            
+            if (!exam) {
+                showNotification('Exam not found!', 'error');
+                return;
+            }
+
+            const modal = document.getElementById('editScheduleModal');
+            const content = document.getElementById('editScheduleContent');
+            
+            content.innerHTML = `
+                <div class="form-group">
+                    <label>Exam</label>
+                    <div class="form-value">${exam.title} (${exam.subjectName || 'General'})</div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editExamDate">Exam Date *</label>
+                        <input type="date" id="editExamDate" value="${exam.scheduledDate || ''}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editExamTime">Start Time *</label>
+                        <input type="time" id="editExamTime" value="${exam.scheduledTime || '09:00'}" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="editExamStatus">Status *</label>
+                    <select id="editExamStatus" required>
+                        <option value="scheduled" ${exam.status === 'scheduled' ? 'selected' : ''}>Scheduled</option>
+                        <option value="active" ${exam.status === 'active' ? 'selected' : ''}>Active</option>
+                        <option value="completed" ${exam.status === 'completed' ? 'selected' : ''}>Completed</option>
+                        <option value="cancelled" ${exam.status === 'cancelled' ? 'selected' : ''}>Cancelled</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="editExamInstructions">Special Instructions</label>
+                    <textarea id="editExamInstructions" rows="3">${exam.instructions || ''}</textarea>
+                </div>
+            `;
+
+            document.getElementById('editExamId').value = examId;
+            modal.style.display = 'block';
+        }
+
+        function handleEditSchedule(e) {
+            e.preventDefault();
+
+            const examId = parseInt(document.getElementById('editExamId').value);
+            const examDate = document.getElementById('editExamDate').value;
+            const examTime = document.getElementById('editExamTime').value;
+            const status = document.getElementById('editExamStatus').value;
+            const instructions = document.getElementById('editExamInstructions').value;
+
+            // Update exam in localStorage
+            const exams = JSON.parse(localStorage.getItem('exams')) || [];
+            const examIndex = exams.findIndex(e => e.id === examId);
+            
+            if (examIndex !== -1) {
+                exams[examIndex].scheduledDate = examDate;
+                exams[examIndex].scheduledTime = examTime;
+                exams[examIndex].status = status;
+                exams[examIndex].instructions = instructions;
+                
+                localStorage.setItem('exams', JSON.stringify(exams));
+                
+                showNotification('Exam schedule updated successfully!', 'success');
+                closeEditScheduleModal();
+                loadSchedule();
+                renderCalendar();
+            }
+        }
+
+        function closeEditScheduleModal() {
+            document.getElementById('editScheduleModal').style.display = 'none';
+        }
+
+        function cancelExam(examId) {
+            const exams = JSON.parse(localStorage.getItem('exams')) || [];
+            const exam = exams.find(e => e.id === examId);
+            
+            if (exam && confirm(`Are you sure you want to cancel the exam "${exam.title}"?`)) {
+                exam.status = 'cancelled';
+                localStorage.setItem('exams', JSON.stringify(exams));
+                showNotification('Exam cancelled successfully!', 'success');
+                loadSchedule();
+                renderCalendar();
+            }
+        }
+
+        function startExamNow(examId) {
+            const exams = JSON.parse(localStorage.getItem('exams')) || [];
+            const exam = exams.find(e => e.id === examId);
+            
+            if (exam) {
+                exam.status = 'active';
+                localStorage.setItem('exams', JSON.stringify(exams));
+                showNotification('Exam started successfully! Students can now take this exam.', 'success');
+                loadSchedule();
+                renderCalendar();
+            }
+        }
+
+        function filterExams() {
+            renderScheduleTable();
+        }
+
+        function refreshSchedule() {
+            loadSchedule();
+            renderCalendar();
+            showNotification('Schedule refreshed!', 'success');
+        }
+
+        // Close modals when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal')) {
+                e.target.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

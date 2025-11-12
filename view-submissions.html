@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Submissions - Online Examination System</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-graduation-cap"></i> Exam System</h2>
+                <div class="user-info">
+                    <div class="user-avatar" id="examinerAvatar">MO</div>
+                    <div>
+                        <div class="user-name" id="examinerName">Mofolo Examiner</div>
+                        <div class="user-role">Examiner</div>
+                    </div>
+                </div>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="menu-item">
+                    <a href="examiner-dashboard.html">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="create-exam.html">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Create Exam</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="manage-questions.html">
+                        <i class="fas fa-question-circle"></i>
+                        <span>Manage Questions</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="exam-schedule.html">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Exam Schedule</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="view-submissions.html" class="active">
+                        <i class="fas fa-tasks"></i>
+                        <span>View Submissions</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-header">
+                <h1>View Submissions</h1>
+                <div class="user-actions">
+                    <div class="notification-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge" id="notificationCount">0</span>
+                    </div>
+                    <button class="btn-secondary" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- Submission Statistics -->
+            <div class="dashboard-cards">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Total Submissions</div>
+                        <div class="card-icon">
+                            <i class="fas fa-file-export"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="totalSubmissions">0</div>
+                    <div class="card-description">All exam submissions</div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Pending Evaluation</div>
+                        <div class="card-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="pendingSubmissions">0</div>
+                    <div class="card-description">Need review</div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Average Score</div>
+                        <div class="card-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="averageScore">0%</div>
+                    <div class="card-description">Overall performance</div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Pass Rate</div>
+                        <div class="card-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="passRate">0%</div>
+                    <div class="card-description">Successful attempts</div>
+                </div>
+            </div>
+
+            <!-- Filters and Search -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h2>Filter Submissions</h2>
+                </div>
+                <div class="filter-row">
+                    <div class="form-group">
+                        <label for="examFilter">Exam</label>
+                        <select id="examFilter" onchange="filterSubmissions()">
+                            <option value="">All Exams</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="statusFilter">Status</label>
+                        <select id="statusFilter" onchange="filterSubmissions()">
+                            <option value="">All Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="evaluated">Evaluated</option>
+                            <option value="passed">Passed</option>
+                            <option value="failed">Failed</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="dateFilter">Date Range</label>
+                        <select id="dateFilter" onchange="filterSubmissions()">
+                            <option value="">All Dates</option>
+                            <option value="today">Today</option>
+                            <option value="week">This Week</option>
+                            <option value="month">This Month</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="searchSubmission">Search</label>
+                        <input type="text" id="searchSubmission" placeholder="Search by student name..." onkeyup="filterSubmissions()">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submissions Table -->
+            <div class="table-container">
+                <div class="table-header">
+                    <h2>Exam Submissions</h2>
+                    <div class="table-actions">
+                        <button class="btn-success" onclick="exportSubmissions()">
+                            <i class="fas fa-download"></i> Export Results
+                        </button>
+                        <button class="btn-secondary" onclick="refreshSubmissions()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Exam</th>
+                            <th>Score</th>
+                            <th>Status</th>
+                            <th>Submitted At</th>
+                            <th>Time Taken</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="submissionsTable">
+                        <!-- Submissions will be populated by JavaScript -->
+                    </tbody>
+                </table>
+                <div class="table-footer">
+                    <div class="pagination">
+                        <button class="btn-secondary" id="prevPage" disabled>
+                            <i class="fas fa-chevron-left"></i> Previous
+                        </button>
+                        <span id="pageInfo">Page 1 of 1</span>
+                        <button class="btn-secondary" id="nextPage" disabled>
+                            Next <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Submission Details Modal -->
+    <div id="submissionModal" class="modal">
+        <div class="modal-content large-modal">
+            <span class="close" onclick="closeSubmissionModal()">&times;</span>
+            <h2>Submission Details</h2>
+            <div id="submissionDetails">
+                <!-- Submission details will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Evaluate Submission Modal -->
+    <div id="evaluateModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeEvaluateModal()">&times;</span>
+            <h2>Evaluate Submission</h2>
+            <form id="evaluateForm">
+                <div id="evaluationContent">
+                    <!-- Evaluation content will be populated by JavaScript -->
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeEvaluateModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Evaluation</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Initialize data
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+            
+            if (!currentUser || currentUser.type !== 'examiner') {
+                window.location.href = '../index.html';
+                return;
+            }
+            
+            // Load examiner info
+            document.getElementById('examinerName').textContent = currentUser.name;
+            document.getElementById('examinerAvatar').textContent = 
+                currentUser.name.split(' ').map(n => n[0]).join('').toUpperCase();
+            
+            initializeSubmissionsPage();
+        });
+
+        let submissions = [];
+        let exams = [];
+        let users = [];
+        let currentPage = 1;
+        const submissionsPerPage = 10;
+        let filteredSubmissions = [];
+        let currentSubmission = null;
+
+        function initializeSubmissionsPage() {
+            // Load data from localStorage
+            submissions = JSON.parse(localStorage.getItem('results')) || [];
+            exams = JSON.parse(localStorage.getItem('exams')) || [];
+            users = JSON.parse(localStorage.getItem('users')) || [];
+            
+            console.log("Loaded data:", {
+                submissions: submissions.length,
+                exams: exams.length,
+                users: users.length
+            });
+            
+            loadSubmissions();
+            populateExamFilter();
+            setupPagination();
+            
+            // Evaluation form submission
+            document.getElementById('evaluateForm').addEventListener('submit', handleEvaluation);
+        }
+
+        function loadSubmissions() {
+            const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+            
+            // Filter submissions for exams created by current examiner
+            const examinerExams = exams.filter(exam => exam.examinerId === currentUser.id);
+            const examinerExamIds = examinerExams.map(exam => exam.id);
+            
+            filteredSubmissions = submissions.filter(submission => 
+                examinerExamIds.includes(submission.examId)
+            );
+            
+            console.log("Filtered submissions:", filteredSubmissions);
+            
+            updateSubmissionStats();
+            renderSubmissionsTable();
+            updatePagination();
+        }
+
+        function updateSubmissionStats() {
+            const totalSubmissions = filteredSubmissions.length;
+            const pendingSubmissions = filteredSubmissions.filter(s => !s.evaluated).length;
+            
+            // Calculate average score
+            const evaluatedSubmissions = filteredSubmissions.filter(s => s.evaluated);
+            const totalScore = evaluatedSubmissions.reduce((sum, submission) => sum + parseFloat(submission.percentage), 0);
+            const averageScore = evaluatedSubmissions.length > 0 ? (totalScore / evaluatedSubmissions.length).toFixed(1) : 0;
+            
+            // Calculate pass rate (assuming 50% is passing)
+            const passedSubmissions = evaluatedSubmissions.filter(s => s.percentage >= 50).length;
+            const passRate = evaluatedSubmissions.length > 0 ? ((passedSubmissions / evaluatedSubmissions.length) * 100).toFixed(1) : 0;
+
+            document.getElementById('totalSubmissions').textContent = totalSubmissions;
+            document.getElementById('pendingSubmissions').textContent = pendingSubmissions;
+            document.getElementById('averageScore').textContent = averageScore + '%';
+            document.getElementById('passRate').textContent = passRate + '%';
+            
+            // Update notification badge
+            document.getElementById('notificationCount').textContent = pendingSubmissions;
+        }
+
+        function populateExamFilter() {
+            const examFilter = document.getElementById('examFilter');
+            const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+            const examinerExams = exams.filter(exam => exam.examinerId === currentUser.id);
+            
+            examFilter.innerHTML = '<option value="">All Exams</option>';
+            examinerExams.forEach(exam => {
+                const option = document.createElement('option');
+                option.value = exam.id;
+                option.textContent = exam.title;
+                examFilter.appendChild(option);
+            });
+        }
+
+        function renderSubmissionsTable() {
+            const table = document.getElementById('submissionsTable');
+            const startIndex = (currentPage - 1) * submissionsPerPage;
+            const endIndex = startIndex + submissionsPerPage;
+            const submissionsToShow = filteredSubmissions.slice(startIndex, endIndex);
+
+            table.innerHTML = '';
+
+            if (submissionsToShow.length === 0) {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td colspan="7" class="text-center">
+                        <div class="empty-state">
+                            <i class="fas fa-inbox"></i>
+                            <h4>No Submissions Found</h4>
+                            <p>There are no exam submissions matching your criteria.</p>
+                        </div>
+                    </td>
+                `;
+                table.appendChild(row);
+                return;
+            }
+
+            submissionsToShow.forEach(submission => {
+                const student = users.find(u => u.id === submission.studentId);
+                const exam = exams.find(e => e.id === submission.examId);
+                
+                if (!student || !exam) return;
+
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>
+                        <strong>${student.name}</strong>
+                        <br><small class="text-muted">${student.email}</small>
+                    </td>
+                    <td>${exam.title}</td>
+                    <td>
+                        <span class="${getScoreClass(submission.percentage)}">
+                            ${submission.percentage ? submission.percentage + '%' : 'Not evaluated'}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="status-badge ${getStatusClass(submission)}">
+                            ${getStatusText(submission)}
+                        </span>
+                    </td>
+                    <td>${formatDateTime(submission.date)}</td>
+                    <td>${submission.timeTaken || 'N/A'} mins</td>
+                    <td>
+                        <div class="action-buttons-small">
+                            <button class="btn-outline btn-sm" onclick="viewSubmission(${submission.id})">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                            ${!submission.evaluated ? `
+                                <button class="btn-success btn-sm" onclick="evaluateSubmission(${submission.id})">
+                                    <i class="fas fa-check"></i> Evaluate
+                                </button>
+                            ` : ''}
+                        </div>
+                    </td>
+                `;
+                table.appendChild(row);
+            });
+        }
+
+        function getScoreClass(score) {
+            if (!score) return 'score-pending';
+            if (score >= 80) return 'score-excellent';
+            if (score >= 60) return 'score-good';
+            if (score >= 50) return 'score-average';
+            return 'score-poor';
+        }
+
+        function getStatusClass(submission) {
+            if (!submission.evaluated) return 'status-pending';
+            if (submission.percentage >= 50) return 'status-passed';
+            return 'status-failed';
+        }
+
+        function getStatusText(submission) {
+            if (!submission.evaluated) return 'Pending';
+            if (submission.percentage >= 50) return 'Passed';
+            return 'Failed';
+        }
+
+        function filterSubmissions() {
+            const examFilter = document.getElementById('examFilter').value;
+            const statusFilter = document.getElementById('statusFilter').value;
+            const dateFilter = document.getElementById('dateFilter').value;
+            const searchTerm = document.getElementById('searchSubmission').value.toLowerCase();
+
+            const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+            const examinerExams = exams.filter(exam => exam.examinerId === currentUser.id);
+            const examinerExamIds = examinerExams.map(exam => exam.id);
+            
+            filteredSubmissions = submissions.filter(submission => {
+                if (!examinerExamIds.includes(submission.examId)) return false;
+                
+                const student = users.find(u => u.id === submission.studentId);
+                const exam = exams.find(e => e.id === submission.examId);
+                
+                const matchesExam = !examFilter || submission.examId === parseInt(examFilter);
+                const matchesStatus = !statusFilter || getStatusText(submission).toLowerCase() === statusFilter;
+                const matchesSearch = !searchTerm || 
+                    (student && student.name.toLowerCase().includes(searchTerm)) ||
+                    (exam && exam.title.toLowerCase().includes(searchTerm));
+                
+                // Date filtering
+                let matchesDate = true;
+                if (dateFilter && submission.date) {
+                    const submissionDate = new Date(submission.date);
+                    const today = new Date();
+                    
+                    switch(dateFilter) {
+                        case 'today':
+                            matchesDate = submissionDate.toDateString() === today.toDateString();
+                            break;
+                        case 'week':
+                            const weekAgo = new Date(today);
+                            weekAgo.setDate(today.getDate() - 7);
+                            matchesDate = submissionDate >= weekAgo;
+                            break;
+                        case 'month':
+                            const monthAgo = new Date(today);
+                            monthAgo.setMonth(today.getMonth() - 1);
+                            matchesDate = submissionDate >= monthAgo;
+                            break;
+                    }
+                }
+                
+                return matchesExam && matchesStatus && matchesSearch && matchesDate;
+            });
+
+            currentPage = 1;
+            renderSubmissionsTable();
+            updatePagination();
+        }
+
+        function setupPagination() {
+            document.getElementById('prevPage').addEventListener('click', goToPrevPage);
+            document.getElementById('nextPage').addEventListener('click', goToNextPage);
+        }
+
+        function goToPrevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                renderSubmissionsTable();
+                updatePagination();
+            }
+        }
+
+        function goToNextPage() {
+            const totalPages = Math.ceil(filteredSubmissions.length / submissionsPerPage);
+            if (currentPage < totalPages) {
+                currentPage++;
+                renderSubmissionsTable();
+                updatePagination();
+            }
+        }
+
+        function updatePagination() {
+            const totalPages = Math.ceil(filteredSubmissions.length / submissionsPerPage);
+            const prevBtn = document.getElementById('prevPage');
+            const nextBtn = document.getElementById('nextPage');
+            const pageInfo = document.getElementById('pageInfo');
+
+            prevBtn.disabled = currentPage === 1;
+            nextBtn.disabled = currentPage === totalPages || totalPages === 0;
+            pageInfo.textContent = `Page ${currentPage} of ${totalPages || 1}`;
+        }
+
+        function viewSubmission(submissionId) {
+            currentSubmission = submissions.find(s => s.id === submissionId);
+            if (!currentSubmission) return;
+
+            const student = users.find(u => u.id === currentSubmission.studentId);
+            const exam = exams.find(e => e.id === currentSubmission.examId);
+
+            const modal = document.getElementById('submissionModal');
+            const details = document.getElementById('submissionDetails');
+            
+            details.innerHTML = `
+                <div class="submission-details">
+                    <div class="detail-section">
+                        <h3>Submission Information</h3>
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <span class="detail-label">Student:</span>
+                                <span class="detail-value">${student.name} (${student.email})</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Exam:</span>
+                                <span class="detail-value">${exam.title}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Subject:</span>
+                                <span class="detail-value">${exam.subjectName}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Score:</span>
+                                <span class="detail-value ${getScoreClass(currentSubmission.percentage)}">
+                                    ${currentSubmission.percentage ? currentSubmission.percentage + '%' : 'Not evaluated'}
+                                </span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Status:</span>
+                                <span class="detail-value">
+                                    <span class="status-badge ${getStatusClass(currentSubmission)}">
+                                        ${getStatusText(currentSubmission)}
+                                    </span>
+                                </span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Submitted At:</span>
+                                <span class="detail-value">${formatDateTime(currentSubmission.date)}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Time Taken:</span>
+                                <span class="detail-value">${currentSubmission.timeTaken || 'N/A'} minutes</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>Exam Results</h3>
+                        <div class="results-summary">
+                            <div class="result-item">
+                                <span class="result-label">Total Questions:</span>
+                                <span class="result-value">${currentSubmission.totalQuestions}</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Correct Answers:</span>
+                                <span class="result-value">${currentSubmission.score}</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Percentage:</span>
+                                <span class="result-value ${getScoreClass(currentSubmission.percentage)}">
+                                    ${currentSubmission.percentage}%
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    ${currentSubmission.answers && currentSubmission.answers.length > 0 ? `
+                    <div class="detail-section">
+                        <h3>Question Review</h3>
+                        ${currentSubmission.answers.map((answer, index) => {
+                            const question = exam.questions.find(q => q.id === answer.questionId);
+                            if (!question) return '';
+                            
+                            const isCorrect = answer.selectedAnswer === question.correctAnswer;
+                            
+                            return `
+                                <div class="question-review">
+                                    <div class="question-text">${index + 1}. ${question.text}</div>
+                                    <div class="options-list">
+                                        ${question.options.map((option, optIndex) => {
+                                            let optionClass = 'option';
+                                            if (optIndex === question.correctAnswer) optionClass += ' correct';
+                                            if (answer.selectedAnswer === optIndex) optionClass += ' selected';
+                                            if (answer.selectedAnswer === optIndex && !isCorrect) optionClass += ' incorrect';
+                                            
+                                            return `
+                                                <div class="${optionClass}">
+                                                    <span class="option-marker">${String.fromCharCode(65 + optIndex)}</span>
+                                                    ${option}
+                                                    ${optIndex === question.correctAnswer ? ' <i class="fas fa-check correct-answer"></i>' : ''}
+                                                    ${answer.selectedAnswer === optIndex && !isCorrect ? ' <i class="fas fa-times student-answer"></i>' : ''}
+                                                    ${answer.selectedAnswer === optIndex && isCorrect ? ' <i class="fas fa-check student-answer"></i>' : ''}
+                                                </div>
+                                            `;
+                                        }).join('')}
+                                    </div>
+                                    <div class="evaluation-result">
+                                        <strong>Result:</strong> 
+                                        ${isCorrect ? 
+                                            '<span class="text-success">Correct</span>' : 
+                                            '<span class="text-danger">Incorrect</span>'
+                                        }
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                    ` : ''}
+                </div>
+                <div class="modal-actions">
+                    ${!currentSubmission.evaluated ? `
+                        <button class="btn-primary" onclick="evaluateSubmission(${currentSubmission.id})">
+                            <i class="fas fa-check"></i> Evaluate Submission
+                        </button>
+                    ` : ''}
+                    <button class="btn-secondary" onclick="closeSubmissionModal()">
+                        Close
+                    </button>
+                </div>
+            `;
+            
+            modal.style.display = 'block';
+        }
+
+        function evaluateSubmission(submissionId) {
+            currentSubmission = submissions.find(s => s.id === submissionId);
+            if (!currentSubmission) return;
+
+            const student = users.find(u => u.id === currentSubmission.studentId);
+            const exam = exams.find(e => e.id === currentSubmission.examId);
+
+            const modal = document.getElementById('evaluateModal');
+            const content = document.getElementById('evaluationContent');
+            
+            content.innerHTML = `
+                <div class="detail-section">
+                    <h3>Evaluation Details</h3>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">Student:</span>
+                            <span class="detail-value">${student.name}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Exam:</span>
+                            <span class="detail-value">${exam.title}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Current Score:</span>
+                            <span class="detail-value">${currentSubmission.percentage}%</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Correct Answers:</span>
+                            <span class="detail-value">${currentSubmission.score}/${currentSubmission.totalQuestions}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="finalScore">Final Score (%)</label>
+                    <input type="number" id="finalScore" min="0" max="100" step="0.1" value="${currentSubmission.percentage}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="evaluatorNotes">Evaluation Notes (Optional)</label>
+                    <textarea id="evaluatorNotes" rows="4" placeholder="Add any comments or notes about this submission...">${currentSubmission.evaluatorNotes || ''}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Final Status</label>
+                    <div class="evaluation-controls">
+                        <label>
+                            <input type="radio" name="finalStatus" value="passed" ${currentSubmission.percentage >= 50 ? 'checked' : ''}>
+                            Passed
+                        </label>
+                        <label>
+                            <input type="radio" name="finalStatus" value="failed" ${currentSubmission.percentage < 50 ? 'checked' : ''}>
+                            Failed
+                        </label>
+                    </div>
+                </div>
+            `;
+
+            modal.style.display = 'block';
+            closeSubmissionModal();
+        }
+
+        function handleEvaluation(e) {
+            e.preventDefault();
+
+            const finalScore = parseFloat(document.getElementById('finalScore').value);
+            const evaluatorNotes = document.getElementById('evaluatorNotes').value;
+            const finalStatus = document.querySelector('input[name="finalStatus"]:checked').value;
+
+            // Update submission
+            currentSubmission.percentage = finalScore;
+            currentSubmission.evaluated = true;
+            currentSubmission.evaluatedAt = new Date().toISOString();
+            currentSubmission.evaluatorNotes = evaluatorNotes;
+            currentSubmission.status = finalStatus;
+
+            // Update score based on percentage
+            currentSubmission.score = Math.round((finalScore / 100) * currentSubmission.totalQuestions);
+
+            // Update in storage
+            const submissionIndex = submissions.findIndex(s => s.id === currentSubmission.id);
+            if (submissionIndex !== -1) {
+                submissions[submissionIndex] = currentSubmission;
+                localStorage.setItem('results', JSON.stringify(submissions));
+            }
+
+            showNotification('Submission evaluated successfully!', 'success');
+            closeEvaluateModal();
+            loadSubmissions();
+        }
+
+        function closeSubmissionModal() {
+            document.getElementById('submissionModal').style.display = 'none';
+        }
+
+        function closeEvaluateModal() {
+            document.getElementById('evaluateModal').style.display = 'none';
+        }
+
+        function exportSubmissions() {
+            showNotification('Exporting submission data...', 'success');
+            // In a real application, this would generate a CSV or Excel file
+            setTimeout(() => {
+                showNotification('Submissions exported successfully!', 'success');
+            }, 2000);
+        }
+
+        function refreshSubmissions() {
+            loadSubmissions();
+            showNotification('Submissions refreshed!', 'success');
+        }
+
+        function formatDateTime(dateString) {
+            if (!dateString) return 'N/A';
+            const date = new Date(dateString);
+            return date.toLocaleDateString() + ' ' + date.toLocaleTimeString();
+        }
+
+        function showNotification(message, type) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 20px;
+                background: ${type === 'success' ? '#d4edda' : '#f8d7da'};
+                color: ${type === 'success' ? '#155724' : '#721c24'};
+                border: 1px solid ${type === 'success' ? '#c3e6cb' : '#f5c6cb'};
+                border-radius: 5px;
+                z-index: 1000;
+                max-width: 300px;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            `;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                ${message}
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+            }, 3000);
+        }
+
+        function logout() {
+            sessionStorage.removeItem('currentUser');
+            window.location.href = '../index.html';
+        }
+
+        // Make functions globally available
+        window.viewSubmission = viewSubmission;
+        window.evaluateSubmission = evaluateSubmission;
+        window.closeSubmissionModal = closeSubmissionModal;
+        window.closeEvaluateModal = closeEvaluateModal;
+        window.filterSubmissions = filterSubmissions;
+        window.exportSubmissions = exportSubmissions;
+        window.refreshSubmissions = refreshSubmissions;
+        window.logout = logout;
+    </script>
+</body>
+</html>
